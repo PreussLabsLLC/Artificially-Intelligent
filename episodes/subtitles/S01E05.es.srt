@@ -1,55 +1,59 @@
 1
-00:00:02,741 --> 00:00:07,341
-Equipo, contratamos a un ingeniero de
-prompts: ¡hará que nuestra IA sea 10
-veces más rápida!
+00:00:02,333 --> 00:00:07,071
+Equipo, vamos a contratar a un ingeniero
+de prompts: ¡elevará nuestra
+productividad de IA al cielo!
 
 2
-00:00:07,434 --> 00:00:11,677
-¿Cuál es el secreto, Kyle? He visto
-algoritmos, no magia.
+00:00:07,154 --> 00:00:10,252
+Es un consultor, ¿verdad? ¿Cuál es su
+salsa secreta?
 
 3
-00:00:12,027 --> 00:00:14,318
-Confía en el proceso. Él llega mañana.
+00:00:10,602 --> 00:00:13,752
+Confía en él: tiene la palabra “por
+favor” en la línea directa.
 
 4
-00:00:20,191 --> 00:00:23,421
-Tengo el cuaderno del ingeniero. Veamos
-qué hay dentro.
+00:00:18,447 --> 00:00:21,197
+Veamos si este truco de “por favor”
+realmente funciona.
 
 5
-00:00:23,811 --> 00:00:24,655
-Procesando…
+00:00:21,360 --> 00:00:23,221
+Procesando… por favor… por favor…
 
 6
-00:00:25,015 --> 00:00:27,906
-Primera línea: ‘Por favor’. Segunda
-línea: ‘Por favor’.
+00:00:23,571 --> 00:00:26,891
+Solo está repitiendo la palabra. No hay
+cambio de salida.
 
 7
-00:00:28,256 --> 00:00:29,732
-Eso es… extrañamente específico.
+00:00:27,221 --> 00:00:30,387
+Tal vez sea una señal psicológica:
+piensa cuidadosamente, por favor.
 
 8
-00:00:29,816 --> 00:00:35,045
-He visto ‘por favor’ en contabilidad. Es
-cortés.
+00:00:30,471 --> 00:00:33,793
+Entonces el secreto es solo la palabra?
+Eso es… tierno.
 
 9
-00:00:40,887 --> 00:00:44,187
-También escribe ‘piensa cuidadosamente’
-después de cada solicitud.
+00:00:38,818 --> 00:00:42,318
+Solo dice “por favor” y “piensa
+cuidadosamente” — sin tecnología real.
 
 10
-00:00:44,438 --> 00:00:46,729
-¿Entonces la IA solo obedece porque es
-educada?
+00:00:42,502 --> 00:00:45,136
+Es el truco definitivo: control mental
+con cortesía.
 
 11
-00:00:46,813 --> 00:00:48,463
-Por favor… piensa cuidadosamente…
+00:00:45,486 --> 00:00:48,473
+¿Y lo pagamos por eso? Voy a recuperar
+mi taza.
 
 12
-00:00:54,124 --> 00:00:56,939
-Terminamos su contrato, por favor.
+00:00:53,458 --> 00:00:57,347
+Por favor, considere esto como su
+notificación oficial de terminación.

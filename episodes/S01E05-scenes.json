@@ -5,23 +5,23 @@
   "cards": {
     "setup": [
       "New AI Boost",
-      "Kyle’s big reveal",
+      "Kyle unveils a secret",
       "Announcement"
     ],
     "escalation": [
-      "Walter Investigates",
-      "The new engineer’s kit",
-      "Research"
+      "Probe Session",
+      "Walter tests the new",
+      "Experiment"
     ],
     "punchline": [
-      "The Secret Technique",
-      "Just ‘please’ and ‘thk",
-      "Revealed"
+      "Final Reveal",
+      "The engineer’s method",
+      "Truth"
     ],
     "outro": [
-      "Termination Letter",
-      "Susan’s polite send‑up",
-      "Final"
+      "Termination Note",
+      "Susan adds a polite",
+      "Final Touch"
     ]
   },
   "scenes": [
@@ -37,90 +37,29 @@
       "dialogue": [
         {
           "speaker": "Kyle",
-          "line": "Team, we’re hiring a prompt engineer—he’ll make our AI 10× faster!",
+          "line": "Team, we’re hiring a prompt engineer—he’s going to skyrocket our AI output!",
           "acting": {
             "Kyle": "present"
           },
-          "de": "Team, wir stellen einen Prompt-Engineer\nein – er wird unsere KI 10× schneller\nmachen!",
-          "es": "Equipo, contratamos a un ingeniero de\nprompts: ¡hará que nuestra IA sea 10\nveces más rápida!"
+          "de": "Team, wir stellen einen Prompt‑Ingenieur\nein – er wird unsere KI-Ausgabe in die\nHöhe treiben!",
+          "es": "Equipo, vamos a contratar a un ingeniero\nde prompts: ¡elevará nuestra\nproductividad de IA al cielo!"
         },
         {
           "speaker": "Walter",
-          "line": "What’s the secret sauce, Kyle? I’ve seen algorithms, not magic.",
+          "line": "He’s a consultant, right? What’s his secret sauce?",
           "acting": {
             "Walter": "raise_brow",
             "Kyle": "nod"
           },
-          "de": "Was ist das Geheimnis, Kyle? Ich kenne\nAlgorithmen, nicht Zauberei.",
-          "es": "¿Cuál es el secreto, Kyle? He visto\nalgoritmos, no magia."
+          "de": "Er ist ein Berater, oder? Was ist seine\nGeheimzutat?",
+          "es": "Es un consultor, ¿verdad? ¿Cuál es su\nsalsa secreta?"
         },
         {
           "speaker": "Kyle",
-          "line": "Just trust the process. He’ll be here tomorrow.",
-          "acting": {
-            "Kyle": "present"
-          },
-          "de": "Vertraue einfach dem Prozess. Er kommt\nmorgen.",
-          "es": "Confía en el proceso. Él llega mañana."
-        }
-      ]
-    },
-    {
-      "set": "office",
-      "cast": {
-        "Walter": 166,
-        "Chip": 369,
-        "Kyle": 563,
-        "Susan": 790
-      },
-      "card": "escalation",
-      "lead_seconds": 1,
-      "tail_seconds": 1,
-      "dialogue": [
-        {
-          "speaker": "Walter",
-          "line": "I’ve got the engineer’s notebook. Let’s see what’s in it.",
-          "acting": {
-            "Walter": "gesture"
-          },
-          "de": "Ich habe das Notizbuch des Ingenieurs.\nSchauen wir mal, was drinsteht.",
-          "es": "Tengo el cuaderno del ingeniero. Veamos\nqué hay dentro."
-        },
-        {
-          "speaker": "Chip",
-          "line": "Processing…",
-          "acting": {
-            "Chip": "thinking"
-          },
-          "de": "Verarbeitung…",
-          "es": "Procesando…"
-        },
-        {
-          "speaker": "Walter",
-          "line": "First line: ‘Please’. Second line: ‘Please’.",
-          "acting": {
-            "Walter": "gesture"
-          },
-          "de": "Erste Zeile: ‚Bitte‘. Zweite Zeile:\n‚Bitte‘.",
-          "es": "Primera línea: ‘Por favor’. Segunda\nlínea: ‘Por favor’."
-        },
-        {
-          "speaker": "Kyle",
-          "line": "That’s… oddly specific.",
-          "acting": {
-            "Kyle": "raise_brow"
-          },
-          "de": "Das ist… seltsam spezifisch.",
-          "es": "Eso es… extrañamente específico."
-        },
-        {
-          "speaker": "Susan",
-          "line": "I’ve seen ‘please’ used in accounting. It’s polite.",
-          "acting": {
-            "Susan": "present"
-          },
-          "de": "Ich habe ‘bitte’ in der Buchhaltung\ngesehen. Es ist höflich.",
-          "es": "He visto ‘por favor’ en contabilidad. Es\ncortés."
+          "line": "Just trust him—he’s got the word “please” on speed dial.",
+          "acting": {},
+          "de": "Vertraue ihm einfach – er hat das Wort\n„bitte“ auf Schnellwahl.",
+          "es": "Confía en él: tiene la palabra “por\nfavor” en la línea directa."
         }
       ]
     },
@@ -128,8 +67,64 @@
       "set": "office",
       "cast": {
         "Walter": 245,
-        "Kyle": 515,
-        "Chip": 763
+        "Chip": 515,
+        "Kyle": 763
+      },
+      "card": "escalation",
+      "lead_seconds": 1,
+      "tail_seconds": 1,
+      "dialogue": [
+        {
+          "speaker": "Walter",
+          "line": "Let’s see if this ‘please’ trick actually works.",
+          "acting": {
+            "Walter": "gesture",
+            "Chip": "thinking"
+          },
+          "de": "Schauen wir mal, ob dieser „bitte“-Trick\nwirklich funktioniert.",
+          "es": "Veamos si este truco de “por favor”\nrealmente funciona."
+        },
+        {
+          "speaker": "Chip",
+          "line": "Processing… please… please…",
+          "acting": {
+            "Chip": "thinking"
+          },
+          "de": "Verarbeitung… bitte… bitte…",
+          "es": "Procesando… por favor… por favor…"
+        },
+        {
+          "speaker": "Walter",
+          "line": "It’s just repeating the word. No output change.",
+          "acting": {
+            "Walter": "stare"
+          },
+          "de": "Er wiederholt nur das Wort. Keine\nErgebnisänderung.",
+          "es": "Solo está repitiendo la palabra. No hay\ncambio de salida."
+        },
+        {
+          "speaker": "Kyle",
+          "line": "Maybe it’s a psychological cue—think carefully, please.",
+          "acting": {},
+          "de": "Vielleicht ist es ein psychologischer\nHinweis – bitte sorgfältig denken.",
+          "es": "Tal vez sea una señal psicológica:\npiensa cuidadosamente, por favor."
+        },
+        {
+          "speaker": "Walter",
+          "line": "So the secret is just the word itself? That’s… cute.",
+          "acting": {
+            "Walter": "raise_brow"
+          },
+          "de": "Also das Geheimnis ist nur das Wort? Das\nist… süß.",
+          "es": "Entonces el secreto es solo la palabra?\nEso es… tierno."
+        }
+      ]
+    },
+    {
+      "set": "office",
+      "cast": {
+        "Walter": 337,
+        "Kyle": 590
       },
       "card": "punchline",
       "lead_seconds": 1,
@@ -137,28 +132,26 @@
       "dialogue": [
         {
           "speaker": "Walter",
-          "line": "He also writes ‘think carefully’ after every request.",
-          "acting": {
-            "Walter": "gesture"
-          },
-          "de": "Er schreibt auch ‘nachdenken’ nach jeder\nAnfrage.",
-          "es": "También escribe ‘piensa cuidadosamente’\ndespués de cada solicitud."
+          "line": "He just says ‘please’ and ‘think carefully’—no actual tech.",
+          "acting": {},
+          "de": "Er sagt nur „bitte“ und „denk\nsorgfältig“ – keine echte Technik.",
+          "es": "Solo dice “por favor” y “piensa\ncuidadosamente” — sin tecnología real."
         },
         {
           "speaker": "Kyle",
-          "line": "So the AI just obeys because it’s polite?",
-          "acting": {
-            "Kyle": "present"
-          },
-          "de": "Also gehorcht die KI, weil sie höflich\nist?",
-          "es": "¿Entonces la IA solo obedece porque es\neducada?"
+          "line": "It’s the ultimate hack—mind‑control with politeness.",
+          "acting": {},
+          "de": "Es ist der ultimative Hack –\nGedankensteuerung mit Höflichkeit.",
+          "es": "Es el truco definitivo: control mental\ncon cortesía."
         },
         {
-          "speaker": "Chip",
-          "line": "Please… think carefully…",
-          "acting": {},
-          "de": "Bitte… nachdenken…",
-          "es": "Por favor… piensa cuidadosamente…"
+          "speaker": "Walter",
+          "line": "And we paid him for that? I’ll take back my mug.",
+          "acting": {
+            "Walter": "gesture"
+          },
+          "de": "Und wir haben ihn dafür bezahlt? Ich\nnehme meine Tasse zurück.",
+          "es": "¿Y lo pagamos por eso? Voy a recuperar\nmi taza."
         }
       ]
     },
@@ -173,12 +166,12 @@
       "dialogue": [
         {
           "speaker": "Susan",
-          "line": "We’re terminating your contract, please.",
+          "line": "Please consider this your official notice of termination.",
           "acting": {
             "Susan": "present"
           },
-          "de": "Wir kündigen Ihren Vertrag, bitte.",
-          "es": "Terminamos su contrato, por favor."
+          "de": "Bitte betrachten Sie dies als Ihre\noffizielle Kündigung.",
+          "es": "Por favor, considere esto como su\nnotificación oficial de terminación."
         }
       ]
     }
