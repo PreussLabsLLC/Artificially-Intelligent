@@ -76,10 +76,11 @@ function startPlayer(episode) {
     }
     if (audio.ended) audio.currentTime = 0;
     try {
+      status.textContent = "Loading soundtrack…";
       await audio.play();
       status.textContent = "";
     } catch {
-      status.textContent = "The episode audio could not start.";
+      if (!audio.error) status.textContent = "The episode audio could not start.";
     }
   });
   restart.addEventListener("click", () => {
@@ -94,8 +95,7 @@ function startPlayer(episode) {
   for (const event of ["seeking", "seeked", "timeupdate"]) audio.addEventListener(event, draw);
 
   function ready() {
-    status.textContent = "";
-    play.disabled = restart.disabled = seek.disabled = false;
+    restart.disabled = seek.disabled = false;
   }
   seek.max = duration;
   document.querySelector("#episode-title").textContent = title;
@@ -123,18 +123,29 @@ async function loadPlayer() {
   }
 
   if (location.protocol === "file:") {
-    audio.src = "./episode.m4a";
+    setSoundtrack("./episode.m4a");
     return;
   }
 
-  // Load the short soundtrack once so seeking also works on static servers without byte ranges.
+  // Use native media loading where byte ranges are available. Otherwise buffer
+  // the short soundtrack so seeking works on simple local HTTP servers.
   try {
-    const response = await fetch("./episode.m4a", {cache: "no-cache"});
+    const response = await fetch("./episode.m4a", {headers: {Range: "bytes=0-1"}});
     if (!response.ok) throw new Error("Missing episode audio");
-    audio.src = URL.createObjectURL(await response.blob());
+    const source = response.status === 206
+      ? "./episode.m4a"
+      : URL.createObjectURL(await response.blob());
+    setSoundtrack(source);
   } catch {
     status.textContent = "The episode audio could not be loaded.";
   }
+}
+
+function setSoundtrack(source) {
+  audio.src = source;
+  // Safari can defer metadata until playback is started by a tap.
+  play.disabled = false;
+  status.textContent = "";
 }
 
 loadPlayer();

@@ -216,3 +216,9 @@ Refreshed all five local packages. The pilot's picture timeline matched the prev
 Added direct disk playback for the season index and episodes. The exporter packages JavaScript copies of the episode manifests and a season index derived from the bible and available browser exports. The disk player loads the adjacent soundtrack as local media. Refreshed the five existing packages using their saved data. Headless Edge and Firefox verified the five links, seven pending entries, local audio loading, and caption selection and seeking across all five episodes. Firefox also passed the same checks over HTTP.
 
 Prepared a GitHub Actions workflow to publish the tracked browser build as the Pages site root. The workflow runs when the browser build changes on `master` and supports manual runs. Checked the artifact entry point and all five tracked episode soundtracks locally. Deployment requires selecting GitHub Actions in the repository’s Pages settings.
+
+### iPad Safari playback startup
+
+Enabled Play as soon as the soundtrack source is assigned so a tap can start playback even when the browser defers metadata. Seek and Restart still wait for metadata. The player uses the native soundtrack URL on hosts that return partial content and keeps the Blob fallback for simple HTTP servers. Confirmed the live Pages custom domain returns HTTP 206 and `audio/mp4` for the pilot soundtrack.
+
+Updated the exporter templates and all five published package copies locally. Headless Edge passed play, pause, seek, and restart for each episode over range-capable HTTP with media preloading disabled, simple HTTP with the Blob fallback, and direct disk URLs. Physical iPad Safari verification and deployment are pending.
