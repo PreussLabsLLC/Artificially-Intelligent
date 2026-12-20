@@ -1,0 +1,3 @@
+(ai-studio) m6:AI peter$ more ai-studio
+source /Volumes/Patriot/Users/peter/Downloads/anaconda3/etc/profile.d/conda.sh
+conda activate ai-studio

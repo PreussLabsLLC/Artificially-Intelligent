@@ -222,3 +222,17 @@ Prepared a GitHub Actions workflow to publish the tracked browser build as the P
 Enabled Play as soon as the soundtrack source is assigned so a tap can start playback even when the browser defers metadata. Seek and Restart still wait for metadata. The player uses the native soundtrack URL on hosts that return partial content and keeps the Blob fallback for simple HTTP servers. Confirmed the live Pages custom domain returns HTTP 206 and `audio/mp4` for the pilot soundtrack.
 
 Updated the exporter templates and all five published package copies locally. Headless Edge passed play, pause, seek, and restart for each episode over range-capable HTTP with media preloading disabled, simple HTTP with the Blob fallback, and direct disk URLs. Physical iPad Safari verification and deployment are pending.
+
+### M6 Mac mini migration audit — 2026-12-20
+
+Local master matched GitHub at d48b212 before this log entry. All 12 tracked differences disappeared when ignoring CR at line endings. Preserve the untracked local files. Apple M6, 32 GiB, macOS 27.2.1 arm64. FFmpeg 9.1 encoded two 1080p H.264 frames. FFprobe reported 60 seconds for all five MP4s and five browser soundtracks. Pilot dialogue and three music hashes matched. The santa-dev Python 3.12 environment validated S01E03–05 plans but lacks SoundFile and Kokoro. Default Python 3.15 also lacks jsonschema. No rsvg-convert, rhubarb or espeak-ng on PATH.
+
+Ollama 0.40.13 lists gpt-oss:20b (local license Apache 2.0). Local /v1/chat/completions rejected the missing model field. An in-memory Walter test with the model and low reasoning timed out after 120 seconds. A short prompt also timed out after 15 seconds and ollama ps showed no loaded model afterward. Verify model loading before episode generation. Configure the four clients for a selectable model and base URL, use a uv Python 3.12 environment, and resolve Piper from HF_HUB_CACHE or HF_HOME including the production wrapper. Found Kokoro, Marlo and small.en files under /Volumes/BadSea/HuggingFace/hub. No synthesis or full render tested. No installs or runtime changes.
+
+Mac environment follow-up. Use the existing ai-studio Conda environment from conda.txt. In the Codex shell activation set CONDA_PREFIX but left Homebrew Python first. Prepending "$CONDA_PREFIX/bin" selected Python 3.12.16 and the scene generator help passed. Renderer import stops at missing soundfile. Kokoro is also absent. No packages installed.
+
+### Mac dependency installation — 2026-12-20
+
+Installed SoundFile 0.14.0, Kokoro and Misaki 0.9.4, spaCy en_core_web_sm 3.8.0, Piper 1.8.0 and faster-whisper 1.2.1 into ai-studio via uv. PyAV 19.1.0 rejected Whisper's metadata_errors argument. Installed av==16.1.0 and confirmed the project's uv run selected it with UV_PYTHON set to the Conda interpreter. uv pip check passed for 243 packages. Homebrew installed librsvg, espeak-ng and Boost. The upstream Rhubarb 1.14.0 Mac binary was Intel-only. Built the official source for ARM64 and linked ~/.local/bin/rhubarb to ~/.local/opt/rhubarb-1.14.0/rhubarb.
+
+With HF_HOME=/Volumes/BadSea/HuggingFace and HF_HUB_OFFLINE=1, synthesized all three Kokoro voices and Susan via the project's marlo function with the explicit cached checkpoint. Whisper transcribed Walter's “It worked yesterday.” correctly. Rhubarb generated 12 cues and rsvg-convert rendered a 1920×1080 Walter frame. Temporary test artifacts stayed outside Git. The Linux Piper default and Ollama integration still need Mac configuration. No full episode render attempted.

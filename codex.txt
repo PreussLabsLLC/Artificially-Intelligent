@@ -1,0 +1,27 @@
+We have migrated the entire Artificially-Intelligent project from Windows 11 / WSL2 / RTX 3090 to a Mac mini M6 with 32 GB unified memory running macOS 27.
+
+The active shell is Bash. A new Conda environment named ai-studio with Python 3.12 is available.
+
+The Hugging Face cache has been migrated to:
+- HF_HOME=/Volumes/BadSea/HuggingFace
+- HF_HUB_CACHE=/Volumes/BadSea/HuggingFace/hub
+
+Ollama is available locally.
+
+First, inspect the existing project, AGENTS.md, documentation, dependencies, production scripts and generated assets.
+
+Objectives:
+- Preserve the existing working production pipeline.
+- Identify Windows, WSL, Docker and CUDA-specific dependencies and paths.
+- Rebuild the Python environment for native ARM64 macOS.
+- Prefer Metal/MPS or MLX where GPU acceleration is necessary.
+- Reuse existing cached model weights wherever possible.
+- Preserve compatibility with Windows where practical.
+- Run a minimal end-to-end production smoke test.
+- Document migration changes and test results in MIGRATION.md.
+
+Do not download large models without approval. Do not delete existing assets or cached models.
+
+Our next development milestone is an HTML/JavaScript renderer supporting interactive characters while retaining the existing MP4 production capability.
+
+Start with an inventory and migration plan before modifying the implementation.

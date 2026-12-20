@@ -8,3 +8,7 @@ __pycache__/
 *.gguf
 .env
 /web-build/
+
+# Local Mac runtime log and editor backups
+/ollama.log
+/bak/
