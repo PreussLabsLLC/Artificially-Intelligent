@@ -1,17 +1,17 @@
-"""Render the three-line Walter and Kyle pilot exchange in santa-dev."""
+"""Render the three-line Walter and Kyle pilot exchange."""
 
 import argparse
 import json
 import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
 import numpy as np
 import soundfile as sf
 from jsonschema import validate
 
+from local_llm import add_model_options, chat
 from render_walter import FPS, INK, MOUTHS, OFFICE, SKIN, eye, run, walter
 from walter_shot import LINE
 
@@ -36,31 +36,26 @@ def acting_schema():
             "additionalProperties": False}
 
 
-def direct(url):
+def direct(url, model):
     schema = acting_schema()
-    request = Request(
-        url.rstrip("/") + "/v1/chat/completions",
-        headers={"Content-Type": "application/json"},
-        data=json.dumps({
-            "messages": [{"role": "user", "content": (
-                "Direct an office cutout comedy in six acting cues, one for each character "
-                "on each line. The cue lands halfway into its line's speech, so a listener "
-                "can visibly react to the speaker. Walter is dry and increasingly skeptical. "
-                "Kyle is an upbeat founder who thinks his euphemism explains everything. "
-                "Give Walter a readable skeptical reaction during Kyle's middle line. "
-                'The exchange is 1 Walter: "' + LINES[0] + '" 2 Kyle: "' + LINES[1] +
-                '" 3 Walter: "' + LINES[2] + '". A final silent Walter stare is added '
-                "afterward. Choose one action per field. " + json.dumps(schema)
-            )}],
-            "max_tokens": 768,
-            "temperature": 0,
-            "response_format": {"type": "json_schema", "json_schema": {
-                "name": "pilot_acting", "strict": True, "schema": schema,
-            }},
-        }).encode(),
+    completion = chat(
+        url, model,
+        messages=[{"role": "user", "content": (
+            "Direct an office cutout comedy in six acting cues, one for each character "
+            "on each line. The cue lands halfway into its line's speech, so a listener "
+            "can visibly react to the speaker. Walter is dry and increasingly skeptical. "
+            "Kyle is an upbeat founder who thinks his euphemism explains everything. "
+            "Give Walter a readable skeptical reaction during Kyle's middle line. "
+            'The exchange is 1 Walter: "' + LINES[0] + '" 2 Kyle: "' + LINES[1] +
+            '" 3 Walter: "' + LINES[2] + '". A final silent Walter stare is added '
+            "afterward. Choose one action per field. " + json.dumps(schema)
+        )}],
+        max_tokens=768,
+        temperature=0,
+        response_format={"type": "json_schema", "json_schema": {
+            "name": "pilot_acting", "strict": True, "schema": schema,
+        }},
     )
-    with urlopen(request, timeout=120) as response:
-        completion = json.load(response)
     plan = json.loads(completion["choices"][0]["message"]["content"])
     validate(plan, schema)
     return plan
@@ -192,7 +187,7 @@ def main():
     parser.add_argument("opening", nargs="?", type=Path, help="Approved opening WAV for a new take")
     parser.add_argument("output", type=Path)
     parser.add_argument("--plan", required=True, type=Path)
-    parser.add_argument("--url", default="http://walter-llm:8080")
+    add_model_options(parser)
     performance = parser.add_mutually_exclusive_group()
     performance.add_argument("--record", type=Path, help="Save the mix and timing in a ZIP")
     performance.add_argument("--replay", type=Path, help="Render with a previously recorded ZIP")
@@ -209,7 +204,7 @@ def main():
         if args.replay:
             plan, timeline, end, duration = replay_performance(args.replay, mix)
         else:
-            plan = direct(args.url)
+            plan = direct(args.url, args.model)
             timeline, end, duration = dialogue(args.opening, temp)
         print(json.dumps(plan, indent=2), flush=True)
         for index in range(math.ceil(duration * FPS)):

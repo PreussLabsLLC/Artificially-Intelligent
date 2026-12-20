@@ -236,3 +236,17 @@ Mac environment follow-up. Use the existing ai-studio Conda environment from con
 Installed SoundFile 0.14.0, Kokoro and Misaki 0.9.4, spaCy en_core_web_sm 3.8.0, Piper 1.8.0 and faster-whisper 1.2.1 into ai-studio via uv. PyAV 19.1.0 rejected Whisper's metadata_errors argument. Installed av==16.1.0 and confirmed the project's uv run selected it with UV_PYTHON set to the Conda interpreter. uv pip check passed for 243 packages. Homebrew installed librsvg, espeak-ng and Boost. The upstream Rhubarb 1.14.0 Mac binary was Intel-only. Built the official source for ARM64 and linked ~/.local/bin/rhubarb to ~/.local/opt/rhubarb-1.14.0/rhubarb.
 
 With HF_HOME=/Volumes/BadSea/HuggingFace and HF_HUB_OFFLINE=1, synthesized all three Kokoro voices and Susan via the project's marlo function with the explicit cached checkpoint. Whisper transcribed Walter's “It worked yesterday.” correctly. Rhubarb generated 12 cues and rsvg-convert rendered a 1920×1080 Walter frame. Temporary test artifacts stayed outside Git. The Linux Piper default and Ollama integration still need Mac configuration. No full episode render attempted.
+
+### Native Mac model verification — 2026-12-20
+
+With no models initially listed by ollama ps, gpt-oss:20b passed tests/check_walter_director.py in 4.76 seconds using the shared 600-second timeout. The optional MLX Gemma 4 E2B 4-bit model generated 16 tokens offline. With HF_HOME=/Volumes/BadSea/HuggingFace and UV_PYTHON set to the ai-studio interpreter, render_scene_plan.voice produced non-silent audio for Walter, Kyle and Chip via Kokoro and Susan via the default Marlo Piper checkpoint. The offline run required access to the uv cache. CPU int8 faster-whisper small.en transcribed Walter's “It worked yesterday.” exactly.
+
+Reviewed go.ps1, the Python production launcher and repository references. Docker appears only in historical notes and audit instructions. The tested models ran natively. PowerShell was unavailable on this Mac, and no full episode was rendered.
+
+### Bash launcher — 2026-12-20
+
+Converted the sole PowerShell launcher go.ps1 to executable go.sh and updated README examples. Bash syntax and nine stubbed Python launch tests passed on macOS from outside the checkout, covering the default episode, lowercase IDs, dedicated renderers, existing and missing plans, invalid arguments and child exit codes. No episode generated or rendered. WSL remains untested.
+
+### Native macOS episode render — 2026-12-20
+
+No WSL-specific production step remains. Updated README and go.sh to support separate output paths and default UV_PYTHON to the active Python. Checked Bash syntax and six argument cases. Ran ./go.sh s01e05 --output /tmp/mac-episode.TS4bWS/test.mp4 on macOS using ai-studio, cached models and offline uv/Hugging Face settings. The existing plan rendered all four scenes with 0 of 12 lines flagged, 111 unique frames and 1,440 total frames over 60 seconds. ffprobe confirmed 1920×1080 H.264, AAC and English, German and Spanish subtitle streams. Full audio/video decode passed. Standard exports untouched. No new plan or music generated.

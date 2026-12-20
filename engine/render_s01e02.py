@@ -130,7 +130,7 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=OUTPUT)
-    parser.add_argument("--piper-model", type=Path, default=Path("/cache/huggingface/hub") / PIPER_MODEL)
+    parser.add_argument("--piper-model", type=Path, default=PIPER_MODEL)
     args = parser.parse_args()
     if args.output.exists():
         parser.error(f"Output already exists: {args.output}")

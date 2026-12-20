@@ -6,13 +6,13 @@ from pathlib import Path
 import sys
 import textwrap
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
 
 from jsonschema import ValidationError, validate
 
 from writer import ROOT, closed_object
 
 sys.path.insert(0, str(ROOT / "engine"))
+from local_llm import add_model_options, chat
 from scene_plan import ACTIONS, OFFICE, validate_plan
 
 
@@ -40,7 +40,7 @@ SCENE = closed_object({
 })
 
 
-def request_scenes(url, episode, cast, feedback):
+def request_scenes(url, model, episode, cast, feedback):
     beats = {}
     minimum_turns = {}
     for beat in episode["outline"]:
@@ -71,21 +71,15 @@ def request_scenes(url, episode, cast, feedback):
     )
     if feedback:
         prompt += f"\n\nCorrect this problem from the previous attempt: {feedback}"
-    request = Request(
-        url.rstrip("/") + "/v1/chat/completions",
-        headers={"Content-Type": "application/json"},
-        data=json.dumps({
-            "messages": [{"role": "user", "content": prompt}],
-            "max_tokens": 6000,
-            "reasoning_effort": "low",
-            "temperature": 0.35,
-            "response_format": {"type": "json_schema", "json_schema": {
-                "name": "office_scenes", "strict": True, "schema": schema,
-            }},
-        }).encode("utf-8"),
+    payload = chat(
+        url, model,
+        messages=[{"role": "user", "content": prompt}],
+        max_tokens=6000,
+        temperature=0.35,
+        response_format={"type": "json_schema", "json_schema": {
+            "name": "office_scenes", "strict": True, "schema": schema,
+        }},
     )
-    with urlopen(request, timeout=180) as response:
-        payload = json.load(response)
     try:
         choice = payload["choices"][0]
         content = choice["message"]["content"]
@@ -150,7 +144,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("episode", type=str.upper)
     parser.add_argument("--output", type=Path, help="Write the scene plan to this JSON path")
-    parser.add_argument("--url", default="http://walter-llm:8080")
+    add_model_options(parser)
     args = parser.parse_args()
     season = json.loads((ROOT / "bible/S01-Artificially-Intelligent.json").read_text(encoding="utf-8"))
     episode = next((item for item in season["episodes"] if item["id"] == args.episode), None)
@@ -164,7 +158,7 @@ def main():
     for attempt in range(1, 4):
         try:
             print(f"Generating {args.episode}, attempt {attempt}", flush=True)
-            plan = assemble(episode, request_scenes(args.url, episode, cast, feedback))
+            plan = assemble(episode, request_scenes(args.url, args.model, episode, cast, feedback))
             break
         except (ValueError, ValidationError) as error:
             feedback = error.message if isinstance(error, ValidationError) else str(error)

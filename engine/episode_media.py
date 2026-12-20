@@ -1,5 +1,7 @@
 """Shared voice and subtitle operations for episode production."""
 
+import os
+from pathlib import Path
 import re
 from textwrap import fill
 
@@ -8,7 +10,9 @@ from render_table_read import RATE, pcm
 from render_walter import run
 
 
-PIPER_MODEL = (
+HF_HOME = Path(os.getenv("HF_HOME", Path.home() / ".cache/huggingface")).expanduser()
+HUB = Path(os.getenv("HF_HUB_CACHE", HF_HOME / "hub")).expanduser()
+PIPER_MODEL = HUB / (
     "models--DataCraftsmanAustralia--piper-en_AU-librivox-medium/snapshots/"
     "7f35faf19fe1789ece4b14233448f7c04e35a84f/en_AU-librivox-medium.onnx"
 )

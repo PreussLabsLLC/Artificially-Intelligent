@@ -3,12 +3,15 @@
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
-from urllib.request import Request, urlopen
 
 from jsonschema import validate
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "engine"))
+from local_llm import add_model_options, chat
+
 BEATS = ("setup", "escalation", "punchline", "outro")
 TURN = {
     "type": "object",
@@ -43,7 +46,7 @@ DRAFT_SCHEMA = closed_object({
 })
 
 
-def request_draft(url, episode, cast):
+def request_draft(url, model, episode, cast):
     prompt = (
         "Write a short production screenplay draft for this animated office comedy. "
         "Follow the four source beats and keep their reveals in order. One office set, "
@@ -66,20 +69,15 @@ def request_draft(url, episode, cast):
         f"\n\nCAST\n{cast}\n\nEPISODE OUTLINE\n{json.dumps(episode, ensure_ascii=False)}"
         f"\n\nOUTPUT SCHEMA\n{json.dumps(DRAFT_SCHEMA)}"
     )
-    request = Request(
-        url.rstrip("/") + "/v1/chat/completions",
-        headers={"Content-Type": "application/json"},
-        data=json.dumps({
-            "messages": [{"role": "user", "content": prompt}],
-            "max_tokens": 3800,
-            "temperature": 0.25,
-            "response_format": {"type": "json_schema", "json_schema": {
-                "name": "episode_draft", "strict": True, "schema": DRAFT_SCHEMA,
-            }},
-        }).encode("utf-8"),
+    completion = chat(
+        url, model,
+        messages=[{"role": "user", "content": prompt}],
+        max_tokens=3800,
+        temperature=0.25,
+        response_format={"type": "json_schema", "json_schema": {
+            "name": "episode_draft", "strict": True, "schema": DRAFT_SCHEMA,
+        }},
     )
-    with urlopen(request, timeout=120) as response:
-        completion = json.load(response)
     choice = completion["choices"][0]
     if choice["finish_reason"] == "length":
         raise ValueError("The model ran out of tokens before completing the draft")
@@ -136,7 +134,7 @@ def assemble(episode, draft, locked_exchange):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--url", default="http://walter-llm:8080")
+    add_model_options(parser)
     args = parser.parse_args()
     season = json.loads((ROOT / "bible/S01-Artificially-Intelligent.json").read_text(encoding="utf-8"))
     episode = next(item for item in season["episodes"] if item["id"] == "S01E01")
@@ -144,7 +142,7 @@ def main():
     pilot = json.loads((ROOT / "episodes/walter-kyle-pilot.json").read_text(encoding="utf-8"))
     exchange = [{"speaker": speaker, "line": take["line"]}
                 for speaker, take in zip(("Walter", "Kyle", "Walter"), pilot["timing"], strict=True)]
-    draft = assemble(episode, request_draft(args.url, episode, cast), exchange)
+    draft = assemble(episode, request_draft(args.url, args.model, episode, cast), exchange)
     with args.output.open("x", encoding="utf-8") as output:
         output.write(json.dumps(draft, ensure_ascii=False, indent=2) + "\n")
     print(f"{draft['episode']} {draft['title']} — {draft['spoken_words']} spoken words")
