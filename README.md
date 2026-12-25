@@ -83,3 +83,15 @@ python engine/render_scene_plan.py review/S01E04-alternate.json --output review/
 ```
 
 The generator writes `episodes/S01E04-scenes.json` by default, which the production command discovers automatically. The S01E04 trial plan is already in that location, so you can run the render command directly. The generator uses the outline's title and runtime floor and generates dialogue, German and Latin American Spanish translations, acting cues, and monitor cards. Read the generated plan to review the story beats, dialogue, and translations before promoting a cut. Use `--output` on the generator to save an alternate JSON and pass that file directly to `engine/render_scene_plan.py`. Existing files are protected from replacement.
+
+## Episode Studio
+
+With the ai-studio environment, local model cache and production dependencies above, run `python -m agents.chat` from the project root. Open [Episode Studio](http://127.0.0.1:8765/episodes). For trusted LAN access use `bash agent.sh` and the Mac’s numeric LAN address. LAN users can submit renders and edit shared character profiles without a password.
+
+1. Choose a season guide entry or Custom story. Set the episode ID, title, premise, minimum length and cast. Keeping the guide premise and full cast uses the outline’s timed beats. Editing the premise or reducing the cast switches to generic story beats.
+2. Generate a screenplay. Autonomous mode uses the saved Director and actor profiles. Traditional mode uses a single local Gemma writer, distinct from the command-line Ollama workflow. Interactive mode accepts a viewer direction before each new line. All three modes use the shared local MLX provider. Expect about one line per five seconds. Timing depends on the actual voices.
+3. Edit the dialogue or reassign speakers. Generation continues from the current script. Save draft downloads editable JSON. Load draft reopens it. To adapt a live conversation, click **Adapt meeting into episode** in the meeting room. It copies the last 48 cast lines and up to 1,200 characters of viewer prompts as premise notes into a new tab. Remove private details before saving or rendering.
+4. Table read plays voices and highlights each line. Preview animation adds the live SVG rigs and lip sync. Both use the current text. The finished film adds scene holds, scripted gestures, titles, translation, subtitles and the existing local music mix.
+5. Render episode snapshots the script into a unique Git-ignored `output/studio/<episode>-<take>/` directory. Keep the server running. One render runs per server at a time. The page remembers up to eight job IDs in this browser. Download the MP4 and validated plan when ready. Check `render.log` in the take folder for transcription flags or errors. The existing season files and published cuts remain untouched.
+
+Run `python -m unittest discover -s tests` and `node tests/episodes.cjs` to check episode validation and simulated editor behavior without generating media.

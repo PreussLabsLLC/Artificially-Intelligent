@@ -1,0 +1,134 @@
+[
+  {
+    "speaker": "Susan",
+    "line": "G'day, I'm Susan, the accountant. Welcome to our bread ordering ease.",
+    "language": "en",
+    "acting": {
+      "Susan": "present"
+    }
+  },
+  {
+    "speaker": "Walter",
+    "line": "I'm Walter. Cancelling bread orders used to involve a phone call.",
+    "language": "en",
+    "acting": {
+      "Walter": "stare"
+    }
+  },
+  {
+    "speaker": "Kyle",
+    "line": "I am Kyle, the founder, and my AI, the Order-Lock Supreme, removed the cancel button!",
+    "language": "en",
+    "acting": {
+      "Kyle": "present"
+    }
+  },
+  {
+    "speaker": "Chip",
+    "line": "I am Chip, the intern, and I record zero cancellations.",
+    "language": "en",
+    "acting": {
+      "Chip": "thinking"
+    }
+  },
+  {
+    "speaker": "Kyle",
+    "line": "But what happens when they over-order? That's the Pro-Lock feature!",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Walter",
+    "line": "Over-ordering means we sell too many sourdough loaves.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Kyle",
+    "line": "We turn that excess into profit! It's the Over-Order Optimization module!",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Walter",
+    "line": "Who benefits when they can't cancel?",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Susan",
+    "line": "That sounds like a loss, but has anyone calculated the dollar value of a cancelled loaf?",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Chip",
+    "line": "Calculating dollar value now for the stuck order.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Susan",
+    "line": "Who gets the bill for that extra dough, exactly?",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Walter",
+    "line": "Kyle, you bill Chip for the dough. It's just bread.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Kyle",
+    "line": "We charge extra for the dough overflow! It's the Dough Surplus Experience!",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Susan",
+    "line": "What's the profit margin on that dough surplus profit?",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Chip",
+    "line": "Optimization of dough surplus profit is successfully processed.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Kyle",
+    "line": "The Restore-Lock Ultimate is the only way out!",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Walter",
+    "line": "The workaround is just printing a new receipt.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Chip",
+    "line": "Loss of primary vendor is computed as routine administrative success.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Susan",
+    "line": "You can cancel your free trial anytime you like, mate.",
+    "language": "en",
+    "acting": {
+      "Susan": "present"
+    }
+  },
+  {
+    "speaker": "Walter",
+    "line": "There is no button.",
+    "language": "en",
+    "acting": {
+      "Walter": "stare"
+    }
+  }
+]

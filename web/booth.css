@@ -1,0 +1,24 @@
+main{max-width:1140px;margin:8px auto 60px}
+a,.hint,#dirty{color:#b4d4cc}
+nav,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav{margin-bottom:14px}
+nav button{flex:1;font-weight:650}
+button[aria-pressed=true],.primary{background:#9ae2c8;color:#112523;font-weight:700}
+.workspace{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.workspace>div,.editor{min-width:0}
+#stage{height:clamp(200px,33vh,345px);max-height:none;background:radial-gradient(#42675d,#172e29)}
+#caption{font-size:17px}
+.panel{padding:18px}
+section+.panel{margin-top:14px}
+h2{padding:0;border:0;font-size:22px}
+#dirty{margin-left:auto}
+textarea,#preset{display:block;width:100%;font:inherit;padding:8px 10px;color:#fcf6df;background:#122a26;border:1px solid #52766d;border-radius:8px;margin:4px 0 10px;resize:vertical}
+textarea{font-size:15px}
+#traits{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin:14px 0}
+#traits input{display:block;width:100%;padding:0;margin:4px 0;accent-color:#ffad86}
+output{float:right;color:#ffad86;font-variant-numeric:tabular-nums}
+.hint,#dirty,button,#preset{font-size:14px}
+article{border-top:1px solid #507068;margin-top:12px;padding-top:12px;overflow-wrap:anywhere}
+article p{margin:6px 0}
+#status{position:sticky;bottom:6px;padding:9px 14px;background:#0c201e;border:1px solid #507068;border-radius:10px;margin-top:12px}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}nav button{padding:7px}header a{font-size:14px}}

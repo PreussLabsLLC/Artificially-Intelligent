@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Episode Studio · Artificially Intelligent</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/chat.css">
+<link rel="stylesheet" href="/episodes.css">
+<main>
+<header><h1>Episode Studio</h1><nav><a href="/" target="_blank" rel="noopener">Meeting ↗</a> <a href="/studio" target="_blank" rel="noopener">Characters ↗</a></nav></header>
+<div class="desk">
+<div>
+<section>
+<svg id="stage" data-cast="" viewBox="0 0 960 540" role="img" aria-label="Cast preview"></svg>
+<div id="caption">Choose a story or bring in a meeting.</div>
+</section>
+<section class="settings">
+<fieldset id="brief" disabled>
+<div class="row"><label>Season guide<select id="guide"></select></label><label>Minimum length<select id="seconds"><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="90">90 seconds</option><option value="120">2 minutes</option></select></label></div>
+<div class="row"><label>Episode ID<input id="id" maxlength="6" placeholder="S01E06"></label><label>Title<input id="title" maxlength="90"></label></div>
+<label>Premise<textarea id="premise" rows="3" maxlength="1200"></textarea></label>
+<div id="cast" class="row"></div>
+<label>Production mode<select id="mode"><option value="agents">Autonomous character agents</option><option value="writer">Traditional screenplay · single writer</option><option value="interactive">Interactive · direct each turn</option></select></label>
+<label id="cue" hidden>Viewer direction for the next line<textarea id="note" rows="2" maxlength="500" placeholder="The investor is on the phone…"></textarea></label>
+<button id="generate" class="primary">Generate screenplay</button>
+</fieldset>
+</section>
+</div>
+<section class="script">
+<h2>Screenplay <span id="count"></span></h2>
+<div id="status" role="status">Loading season guide…</div>
+<fieldset id="editing" disabled>
+<div class="row"><button id="add">+ Line</button><button id="clear">Clear</button><button id="export">Save draft</button><button id="load">Load draft</button><input id="file" type="file" accept=".json" hidden></div>
+<div id="lines" tabindex="0" aria-label="Editable dialogue"></div>
+</fieldset>
+<div class="row controls"><button id="read">Table read</button><button id="preview">Preview animation</button><button id="stop" disabled>Stop</button></div>
+<button id="render" class="primary">Render episode · MP4</button>
+<p>Each render creates a separate cut with English, German and Spanish subtitles. Previews use the live office rigs. Final timing, staging and music are added during rendering.</p>
+<div id="jobs" aria-live="polite"></div>
+</section>
+</div>
+<footer>Voices by Kokoro and <a href="https://huggingface.co/DataCraftsmanAustralia/piper-en_AU-librivox-medium">Data Craftsman Australia’s Marlo</a> (Piper, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, speed and volume adjusted).</footer>
+</main>
+<script src="/performance.js"></script>
+<script src="/episodes.js"></script>
+</html>

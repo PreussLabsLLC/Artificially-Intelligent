@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artificially Intelligent · Live office</title>
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="/chat.css">
+<main>
+<header><h1>Artificially Intelligent <small>LIVE</small></h1><a id="edit" href="/studio" target="_blank" rel="noopener" style="color:#9ae2c8">Character Studio</a><a href="/episodes" target="_blank" rel="noopener" style="color:#9ae2c8">Episode Studio</a><button id="reset">New meeting</button></header>
+<div class="room">
+<section>
+<svg id="stage" viewBox="0 0 960 540" role="img" aria-label="Susan, Walter, Kyle and Chip in the office"></svg>
+<div id="caption" aria-live="polite">The team is here. Ask a question or pitch a scenario.</div>
+</section>
+<aside><h2>Meeting chat</h2><button id="adapt" disabled>Adapt meeting into episode</button><div id="log" role="log" tabindex="0" aria-label="Meeting history"></div>
+<button id="latest" hidden>↓ Jump to latest</button></aside>
+</div>
+<form>
+<div class="controls"><label>Talk to <select id="target">
+<option>Everyone</option><option>Susan</option><option>Walter</option><option>Kyle</option><option>Chip</option>
+</select></label><button type="button" id="stop" disabled>Interrupt</button>
+<label><input type="checkbox" id="voice" checked> Voices</label>
+<span id="status" role="status">Everyone gives each character one turn.</span></div>
+<div class="compose"><input id="message" aria-label="Your message" maxlength="500" required autocomplete="off" placeholder="Why do we need four GPUs?" autofocus><button id="send">Send</button></div>
+</form>
+<footer>Voices by Kokoro and <a href="https://huggingface.co/DataCraftsmanAustralia/piper-en_AU-librivox-medium">Data Craftsman Australia’s Marlo</a> (Piper, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, speed and volume adjusted).</footer>
+</main>
+<script src="/performance.js"></script>
+<script src="/chat.js"></script>
+</html>

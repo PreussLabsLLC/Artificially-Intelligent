@@ -1,0 +1,134 @@
+[
+  {
+    "speaker": "Susan",
+    "line": "Welcome. I am Susan, and we deliver precise automation solutions.",
+    "language": "en",
+    "acting": {
+      "Susan": "present"
+    }
+  },
+  {
+    "speaker": "Walter",
+    "line": "I am Walter, and the old ordering system failed spectacularly.",
+    "language": "en",
+    "acting": {
+      "Walter": "raise_brow"
+    }
+  },
+  {
+    "speaker": "Kyle",
+    "line": "I am Kyle, and my AI will revolutionize their entire baking operation.",
+    "language": "en",
+    "acting": {
+      "Kyle": "present"
+    }
+  },
+  {
+    "speaker": "Chip",
+    "line": "I am Chip, and I will manage Kyle's baking revolution now.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Walter",
+    "line": "It ordered twelve pounds of artisanal sourdough starters.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Susan",
+    "line": "That cost more than your entire weekly profit margin, frankly.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Kyle",
+    "line": "That failure proves our new system is the ultimate breakthrough!",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Walter",
+    "line": "They just needed more flour for the daily brioche batch.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Susan",
+    "line": "The baker complained about incorrect icing consistency again.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Kyle",
+    "line": "Chip messed up the calibration; our AI fixes everything!",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Chip",
+    "line": "I will adjust the mixer speed to maximum breakage for better results.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Susan",
+    "line": "This charge shows an exorbitant charge for salted butter alone.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Kyle",
+    "line": "We give you a full day's worth of pastries back for that mistake!",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Walter",
+    "line": "The delivery contained spoiled yeast, not revolutionary algorithms.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Chip",
+    "line": "The AI ordered five metric tons of pure gold dust instead.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Susan",
+    "line": "The client is absorbing the entire cost of this ridiculous error.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Walter",
+    "line": "That error resulted in a very expensive, ruined day for the baker.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Kyle",
+    "line": "We refund the entire day's profit plus a free dozen cookies!",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Susan",
+    "line": "This level of incompetence guarantees zero future business with them.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Susan",
+    "line": "We are truly sorry; we need a serious restructuring immediately.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "speaker": "Kyle",
+    "line": "Flour shortage proves our AI is smarter than your old system!",
+    "language": "en",
+    "acting": {}
+  }
+]

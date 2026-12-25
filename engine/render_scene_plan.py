@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 import re
+from random import Random
 from tempfile import TemporaryDirectory
 from xml.sax.saxutils import escape
 
@@ -71,31 +72,88 @@ def monitor(card):
 </g>"""
 
 
-def actors(cast, speaker, mouth, acting, blink):
+def idle_track(timeline, frame_count):
+    """Schedule complete gestures between lines on the 24 fps production clock."""
+    rng = Random(1701)
+    blocked = {name: set() for name in ("Susan", "Walter", "Kyle", "Chip")}
+    for cue in timeline:
+        start = cue["start_sample"] * FPS // RATE
+        end = math.ceil(cue["end_sample"] * FPS / RATE)
+        for name in set(cue.get("acting", {})) | {cue.get("speaker")}:
+            if name in blocked:
+                blocked[name].update(range(start - 3, end + 3))
+
+    blinks = [None] * frame_count
+    moves = [(None, 0)] * frame_count
+    # Separate clocks with a shared exclusion window, including across cuts.
+    next_blink = {"Susan": 19, "Kyle": 53, "Walter": 88}
+    while True:
+        name = min(next_blink, key=next_blink.get)
+        start = next_blink[name]
+        if start + 3 > frame_count:
+            break
+        if any(blinks[max(0, start - 9):start]) or not blocked[name].isdisjoint(range(start, start + 3)):
+            next_blink[name] += rng.randint(7, 15)
+            continue
+        blinks[start:start + 3] = [name] * 3
+        next_blink[name] += rng.randint(82, 149)
+
+    # One small listening reaction at a time. Quantize for the SVG frame cache.
+    start = 12
+    last = None
+    while start + 24 <= frame_count:
+        duration = rng.randint(18, 30)
+        if start + duration > frame_count:
+            break
+        available = [name for name, busy in blocked.items()
+                     if name != last and busy.isdisjoint(range(start, start + duration))
+                     and name not in blinks[start:start + duration]]
+        if not available:
+            start += 6
+            continue
+        last = rng.choice(available)
+        for offset in range(duration):
+            level = round(5 * math.sin(math.pi * offset / (duration - 1)) ** 2)
+            if level:
+                moves[start + offset] = (last, level)
+        start += duration + rng.randint(12, 34)
+    return zip(blinks, moves)
+
+
+def actors(cast, speaker, mouth, acting, idle):
+    blinking, (moving, level) = idle
     parts = []
     for name, x in cast.items():
         shape = mouth if speaker == name else "X"
         action = acting.get(name)
+        blink = blinking == name
+        amount = level / 5 if moving == name and not action and speaker != name else 0
         if name == "Walter":
-            pose = (0, 0.65 if action == "raise_brow" else 0,
-                    0.52 if action == "gesture" else 0, 0.72 if action == "stare" else 0,
+            pose = (0.38 * amount, 0.65 if action == "raise_brow" else 0,
+                    0.52 if action == "gesture" else 0.12 * amount, 0.72 if action == "stare" else 0,
                     blink and speaker != name)
             parts.append(walter(shape, pose, x=x))
         elif name == "Kyle":
-            mode, amount = ("blink", 1) if blink and speaker != name else (action or "raise_brow", 0.55 if action else 0)
+            mode = action or "nod"
+            if action:
+                amount = 0.55
+            elif blink:
+                mode, amount = "blink", 1
+            else:
+                amount *= 0.48
             parts.append(kyle(shape, mode, amount, x=x))
         elif name == "Susan":
-            parts.append(susan(shape, 0.76 if action == "present" else 0, blink and speaker != name, x=x))
+            parts.append(susan(shape, 0.76 if action == "present" else 0.15 * amount, blink and speaker != name, x=x))
         else:
             status = "speaking" if speaker == name and shape != "X" else (
                 "thinking" if action == "thinking" else "idle")
-            parts.append(chip(status, shape, x=x))
+            parts.append(chip(status, shape, x=x, tilt=2.5 * amount))
     return "".join(parts)
 
 
 def frame_states(timeline, frame_count):
     cue_index = 0
-    for index in range(frame_count):
+    for index, idle in enumerate(idle_track(timeline, frame_count)):
         sample = index * RATE // FPS
         while cue_index + 1 < len(timeline) and sample >= timeline[cue_index + 1]["start_sample"]:
             cue_index += 1
@@ -105,10 +163,9 @@ def frame_states(timeline, frame_count):
         screen = cue.get("screen")
         age = (sample - cue["start_sample"]) / RATE
         card = screen["card"] if screen and age >= screen["after"] else cue["card"]
-        acting = cue.get("acting", {})
-        blink = index % 108 in (21, 22, 23)
+        acting = cue.get("acting", {}) if sample < cue["end_sample"] else {}
         title = index < 48
-        yield (cue["scene"], speaker, mouth, card, tuple(sorted(acting.items())), blink, title)
+        yield (cue["scene"], speaker, mouth, card, tuple(sorted(acting.items())), idle, title)
 
 
 def title_layer(title):
@@ -119,14 +176,14 @@ def title_layer(title):
 def render_frames(plan, timeline, frame_count, temp):
     cache = {}
     for index, state in enumerate(frame_states(timeline, frame_count)):
-        scene_index, speaker, mouth, card, acting, blink, title = state
+        scene_index, speaker, mouth, card, acting, idle, title = state
         frame = temp / f"frame-{index:05}.png"
         if state in cache:
             frame.hardlink_to(cache[state])
             continue
         scene = plan["scenes"][scene_index]
         layers = [SETS[scene["set"]], monitor(plan["cards"][card]),
-                  actors(scene["cast"], speaker, mouth, dict(acting), blink)]
+                  actors(scene["cast"], speaker, mouth, dict(acting), idle)]
         if title:
             layers.append(title_layer(plan["title"]))
         svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">' + "".join(layers) + "</svg>"
@@ -184,6 +241,8 @@ def main():
         wav, timing, frame_count = prepare_audio(plan, pipeline, args.piper_model, temp, args.check_dialogue)
         timeline = timing["timeline"]
         duration = timing["duration_seconds"]
+        if "maximum_seconds" in plan and duration > plan["maximum_seconds"]:
+            parser.error(f"Recorded {duration:.3f}s exceeds scene budget of {plan['maximum_seconds']}s")
         render_frames(plan, timeline, frame_count, temp)
         picture = temp / "picture.mp4"
         run("ffmpeg", "-v", "error", "-framerate", str(FPS), "-i", str(temp / "frame-%05d.png"),

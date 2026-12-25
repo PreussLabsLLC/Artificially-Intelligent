@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+body{background:#112523;color:#fcf6df;font:16px/1.45 system-ui;margin:0}
+main{width:min(1240px,94%);margin:3vh auto}
+header,.compose,.controls{display:flex;align-items:center;gap:12px;justify-content:space-between}
+h1{font-size:clamp(18px,3vw,34px);letter-spacing:-.04em}
+small{font-size:12px;letter-spacing:.12em;background:#ff906e;color:#241e19;padding:4px 8px;border-radius:5px;vertical-align:middle}
+.room{display:grid;grid-template-columns:2.5fr 1fr;gap:16px}
+section,aside,form{background:#203a36;border:1px solid #41605a;border-radius:16px;overflow:hidden}
+svg{display:block;width:100%;max-height:max(200px,calc(100dvh - 400px));background:#172e29}
+#caption{height:calc(4.35em + 20px);overflow:auto;overscroll-behavior:contain;text-align:center;padding:10px 18px;font-size:clamp(17px,1.6vw,22px);font-weight:600}
+aside{contain:size;min-height:0;display:flex;flex-direction:column}
+h2{margin:0;padding:16px 20px;border-bottom:1px solid #41605a;font-size:17px}
+#log{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0 16px}
+#latest{align-self:center;background:#9ae2c8;color:#112523;margin:4px;padding:5px 12px;font-size:14px}
+p,#caption{overflow-wrap:anywhere}
+b{display:block;color:#9ae2c8;font-size:14px}
+.viewer b{color:#ffad86}
+form{margin-top:16px;padding:16px}
+.controls{justify-content:start;flex-wrap:wrap;margin-bottom:12px}
+button,select,input{border:1px solid #64877e;background:#18312d;color:inherit;border-radius:10px;font:inherit;padding:8px 13px}
+button,select{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:enabled:hover,select:hover{border-color:white}
+input{flex:1;min-width:0;background:#fcf6df;color:#112523;padding:13px}
+#send{background:#9ae2c8;color:#112523;font-weight:bold;padding:13px 24px}
+#status{font-size:14px;color:#b4d4cc}
+@media(max-width:760px){.room{grid-template-columns:1fr;gap:8px}aside{height:clamp(130px,20dvh,200px)}h2{display:none}header button{font-size:14px}main{margin:8px auto}form{padding:10px}}
+footer{margin:12px 0;color:#b4d4cc;font-size:13px}
+footer a{color:inherit}
+#voice{accent-color:#9ae2c8}
+header{flex-wrap:wrap}
+#adapt{font-size:13px;padding:5px 10px}

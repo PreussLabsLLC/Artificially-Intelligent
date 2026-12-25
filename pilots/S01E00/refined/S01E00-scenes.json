@@ -1,0 +1,291 @@
+{
+  "episode": "S01E00",
+  "title": "Meet the Team",
+  "minimum_seconds": 90,
+  "maximum_seconds": 120,
+  "cards": {
+    "0": [
+      "Meet the Team",
+      "Take 1",
+      "Recording"
+    ],
+    "1": [
+      "Meet the Team",
+      "Take 1",
+      "Recording"
+    ],
+    "2": [
+      "Meet the Team",
+      "Take 1",
+      "Recording"
+    ],
+    "3": [
+      "Meet the Team",
+      "Take 1",
+      "Recording"
+    ],
+    "4": [
+      "Meet the Team",
+      "Take 1",
+      "Recording"
+    ]
+  },
+  "scenes": [
+    {
+      "set": "office",
+      "cast": {
+        "Susan": 135,
+        "Walter": 355,
+        "Kyle": 565,
+        "Chip": 800
+      },
+      "card": "0",
+      "lead_seconds": 0.5,
+      "tail_seconds": 0.6,
+      "dialogue": [
+        {
+          "speaker": "Susan",
+          "line": "G'day, I'm Susan, the accountant. Welcome to our bread ordering ease.",
+          "language": "en",
+          "acting": {
+            "Susan": "present"
+          },
+          "de": "Guten Tag, ich bin Susan, die Buchhalterin. Willkommen bei unserer Einfachbestellung von Brot.",
+          "es": "¡Hola, soy Susan, la contadora. Bienvenidos a nuestra facilidad para pedir pan."
+        },
+        {
+          "speaker": "Walter",
+          "line": "I'm Walter. Cancelling bread orders used to involve a phone call.",
+          "language": "en",
+          "acting": {
+            "Walter": "stare"
+          },
+          "de": "Ich bin Walter. Die Stornierung von Brotbestellungen beinhaltete früher einen Anruf.",
+          "es": "Soy Walter. Cancelar pedidos de pan solía implicar una llamada."
+        },
+        {
+          "speaker": "Kyle",
+          "line": "I am Kyle, the founder, and my AI, the Order-Lock Supreme, removed the cancel button!",
+          "language": "en",
+          "acting": {
+            "Kyle": "present"
+          },
+          "de": "Ich bin Kyle, der Gründer, und meine KI, der Order-Lock Supreme, hat die Abbrechen-Taste entfernt!",
+          "es": "Soy Kyle, el fundador, y mi IA, el Order-Lock Supreme, ¡quitó el botón de cancelar!"
+        },
+        {
+          "speaker": "Chip",
+          "line": "I am Chip, the intern, and I record zero cancellations.",
+          "language": "en",
+          "acting": {
+            "Chip": "thinking"
+          },
+          "de": "Ich bin Chip, der Praktikant, und ich habe keine Stornierungen.",
+          "es": "Soy Chip, el pasante, y no tengo cancelaciones."
+        }
+      ]
+    },
+    {
+      "set": "office",
+      "cast": {
+        "Susan": 135,
+        "Walter": 355,
+        "Kyle": 565,
+        "Chip": 800
+      },
+      "card": "1",
+      "lead_seconds": 0.5,
+      "tail_seconds": 0.6,
+      "dialogue": [
+        {
+          "speaker": "Kyle",
+          "line": "But what happens when they over-order? That's the Pro-Lock feature!",
+          "language": "en",
+          "acting": {},
+          "de": "Aber was passiert, wenn sie zu viel bestellen? Das ist die Pro-Lock-Funktion!",
+          "es": "¿Pero qué pasa cuando piden de más? ¡Esa es la función Pro-Lock!"
+        },
+        {
+          "speaker": "Walter",
+          "line": "Over-ordering means we sell too many sourdough loaves.",
+          "language": "en",
+          "acting": {},
+          "de": "Überbestellung bedeutet, dass wir zu viele Sauerteigbrote verkaufen.",
+          "es": "Sobrepedido significa que vendemos demasiados panes de masa madre."
+        },
+        {
+          "speaker": "Kyle",
+          "line": "We turn that excess into profit! It's the Over-Order Optimization module!",
+          "language": "en",
+          "acting": {},
+          "de": "Wir wandeln diesen Überschuss in Gewinn um! Es ist das Over-Order-Optimierungsmodul!",
+          "es": "¡Convertimos ese exceso en ganancia! ¡Es el módulo de optimización de sobrepedido!"
+        },
+        {
+          "speaker": "Walter",
+          "line": "Who benefits when they can't cancel?",
+          "language": "en",
+          "acting": {},
+          "de": "Wer profitiert, wenn sie nicht stornieren können?",
+          "es": "¿Quién se beneficia si no pueden cancelar?"
+        }
+      ]
+    },
+    {
+      "set": "office",
+      "cast": {
+        "Susan": 135,
+        "Walter": 355,
+        "Kyle": 565,
+        "Chip": 800
+      },
+      "card": "2",
+      "lead_seconds": 0.5,
+      "tail_seconds": 0.6,
+      "dialogue": [
+        {
+          "speaker": "Susan",
+          "line": "That sounds like a loss, but has anyone calculated the dollar value of a cancelled loaf?",
+          "language": "en",
+          "acting": {},
+          "de": "Das klingt nach einem Verlust, aber hat jemand den Dollarwert eines gekreuzten Brotes berechnet?",
+          "es": "Eso suena a una pérdida, ¿pero alguien ha calculado el valor en dólares de una barra de pan cancelada?"
+        },
+        {
+          "speaker": "Chip",
+          "line": "Calculating dollar value now for the stuck order.",
+          "language": "en",
+          "acting": {},
+          "de": "Berechne jetzt den Dollarwert für die blockierte Bestellung.",
+          "es": "Calculando el valor en dólares ahora para la orden atascada."
+        },
+        {
+          "speaker": "Susan",
+          "line": "Who gets the bill for that extra dough, exactly?",
+          "language": "en",
+          "acting": {},
+          "de": "Wer bekommt die Rechnung für das zusätzliche Geld genau?",
+          "es": "¿Quién recibe la cuenta por ese dinero extra, exactamente?"
+        },
+        {
+          "speaker": "Walter",
+          "line": "Kyle, you bill Chip for the dough. It's just bread.",
+          "language": "en",
+          "acting": {},
+          "de": "Kyle, du rechnest Chip für das Mehl. Es ist nur Brot.",
+          "es": "Kyle, cobras a Chip por la harina. Es solo pan."
+        }
+      ]
+    },
+    {
+      "set": "office",
+      "cast": {
+        "Susan": 135,
+        "Walter": 355,
+        "Kyle": 565,
+        "Chip": 800
+      },
+      "card": "3",
+      "lead_seconds": 0.5,
+      "tail_seconds": 0.6,
+      "dialogue": [
+        {
+          "speaker": "Kyle",
+          "line": "We charge extra for the dough overflow! It's the Dough Surplus Experience!",
+          "language": "en",
+          "acting": {},
+          "de": "Wir verlangen extra für den Teigüberschuss! Es ist die Teigüberschuss-Erfahrung!",
+          "es": "¡Cobramos extra por el exceso de masa! ¡Es la Experiencia del Exceso de Masa!"
+        },
+        {
+          "speaker": "Susan",
+          "line": "What's the profit margin on that dough surplus profit?",
+          "language": "en",
+          "acting": {},
+          "de": "Wie hoch ist die Gewinnspanne bei diesem Teigüberschussgewinn?",
+          "es": "¿Cuál es el margen de beneficio de esa ganancia de excedente de masa?"
+        },
+        {
+          "speaker": "Chip",
+          "line": "Optimization of dough surplus profit is successfully processed.",
+          "language": "en",
+          "acting": {},
+          "de": "Die Optimierung des Teigüberschussgewinns wurde erfolgreich verarbeitet.",
+          "es": "La optimización de la ganancia del excedente de masa se procesó con éxito."
+        },
+        {
+          "speaker": "Kyle",
+          "line": "The Restore-Lock Ultimate is the only way out!",
+          "language": "en",
+          "acting": {},
+          "de": "Der Restore-Lock Ultimate ist der einzige Weg aus!",
+          "es": "¡El Restore-Lock Ultimate es la única salida!"
+        }
+      ]
+    },
+    {
+      "set": "office",
+      "cast": {
+        "Susan": 135,
+        "Walter": 355,
+        "Kyle": 565,
+        "Chip": 800
+      },
+      "card": "4",
+      "lead_seconds": 0.5,
+      "tail_seconds": 0.6,
+      "dialogue": [
+        {
+          "speaker": "Walter",
+          "line": "The workaround is just printing a new receipt.",
+          "language": "en",
+          "acting": {},
+          "de": "Die Umgehungslösung ist nur, eine neue Quittung auszudrucken.",
+          "es": "La solución alternativa es solo imprimir un recibo nuevo."
+        },
+        {
+          "speaker": "Chip",
+          "line": "Loss of primary vendor is computed as routine administrative success.",
+          "language": "en",
+          "acting": {},
+          "de": "Der Verlust des Hauptlieferanten wird als routinemäßiger administrativer Erfolg berechnet.",
+          "es": "La pérdida del proveedor principal se calcula como un éxito administrativo rutinario."
+        },
+        {
+          "speaker": "Susan",
+          "line": "You can cancel your free trial anytime you like, mate.",
+          "language": "en",
+          "acting": {
+            "Susan": "present"
+          },
+          "de": "Du kannst deine kostenlose Testversion jederzeit wieder kündigen, Kumpel.",
+          "es": "Puedes cancelar tu prueba gratuita en cualquier momento, amigo."
+        }
+      ]
+    },
+    {
+      "set": "office",
+      "cast": {
+        "Susan": 135,
+        "Walter": 355,
+        "Kyle": 565,
+        "Chip": 800
+      },
+      "card": "4",
+      "lead_seconds": 0.45,
+      "tail_seconds": 2,
+      "dialogue": [
+        {
+          "speaker": "Walter",
+          "line": "There is no button.",
+          "language": "en",
+          "acting": {
+            "Walter": "stare"
+          },
+          "de": "Es gibt keinen Knopf.",
+          "es": "No hay botón."
+        }
+      ]
+    }
+  ]
+}

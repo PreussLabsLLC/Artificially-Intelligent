@@ -12,3 +12,7 @@ __pycache__/
 # Local Mac runtime log and editor backups
 /ollama.log
 /bak/
+
+/characters/*.local.json
+
+/output/studio/

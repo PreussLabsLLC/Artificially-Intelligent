@@ -32,7 +32,7 @@ def synthesize_chip(pipeline, line, temp):
     return audio[max(0, active[0] - 960):active[-1] + 1441]
 
 
-def chip(status, mouth, x=650):
+def chip(status, mouth, x=650, *, tilt=0):
     lamp = {"idle": "#793737", "thinking": "#ffb74f", "speaking": "#ff654e"}[status]
     mouth_height = {"X": 0, "A": 0, "B": 1, "C": 4, "D": 7,
                     "E": 5, "F": 5, "G": 3, "H": 4}[mouth]
@@ -54,6 +54,7 @@ def chip(status, mouth, x=650):
   <rect x="-23" y="-60" width="46" height="23" rx="3" fill="#a9bdd0"/>
   <text x="0" y="-44" text-anchor="middle" font-family="sans-serif" font-weight="bold"
         font-size="13" stroke="none" fill="{INK}">CHIP</text>
+  <g transform="rotate({tilt} 0 -73)">
   <path d="M0-134v-18" stroke-width="4"/>
   <circle cx="0" cy="-157" r="7" fill="{lamp}"/>
   <rect x="-54" y="-120" width="108" height="28" rx="12" fill="#bdc4be"/>
@@ -61,6 +62,7 @@ def chip(status, mouth, x=650):
   <rect x="-38" y="-127" width="76" height="45" rx="13" fill="#172b48"/>
   <path d="M-21-106q4-12 9 0m24 0q5-12 9 0" fill="none" stroke="#57e3ed" stroke-width="4"/>
   {display}
+  </g>
 </g>"""
 
 

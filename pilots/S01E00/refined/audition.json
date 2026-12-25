@@ -1,0 +1,238 @@
+[
+  {
+    "prompt": "Why are debuggers still buggy?",
+    "speaker": "Susan",
+    "line": "Are they even testing the code properly, mate?",
+    "language": "en",
+    "acting": {
+      "Susan": "present"
+    }
+  },
+  {
+    "prompt": "Chip has just been promoted to CEO.",
+    "speaker": "Susan",
+    "line": "Did he check the invoices, or just the yacht?",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Susan has canceled the GPU budget.",
+    "speaker": "Susan",
+    "line": "That sounds like a colossal waste of funds, mate.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Kyle claims to have achieved AGI.",
+    "speaker": "Susan",
+    "line": "What exactly does 'AGI' mean for our bottom line?",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Walter discovers that the company has migrated to JavaScript.",
+    "speaker": "Susan",
+    "line": "Is this new framework going to cost us extra?",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "The company needs a promotional video.",
+    "speaker": "Susan",
+    "line": "Are we sure the marketing budget covers this?",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "A coworker called your work a waste of money. Respond to the criticism.",
+    "speaker": "Susan",
+    "line": "And what exactly is the cost of that, dear?",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Continue this conversation with a new joke. Do not repeat earlier jokes.",
+    "speaker": "Susan",
+    "line": "Is the server actually running the whole operation, then?",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Why are debuggers still buggy?",
+    "speaker": "Walter",
+    "line": "They rely on faulty timing loops, Kyle.",
+    "language": "en",
+    "acting": {
+      "Walter": "stare"
+    }
+  },
+  {
+    "prompt": "Chip has just been promoted to CEO.",
+    "speaker": "Walter",
+    "line": "He can sign papers, but he still struggles with the coffee.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Susan has canceled the GPU budget.",
+    "speaker": "Walter",
+    "line": "The GPU budget vanished because everyone forgot to order the same brand of toner.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Kyle claims to have achieved AGI.",
+    "speaker": "Walter",
+    "line": "AGI is just a fancy way of saying he learned to use autocomplete.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Walter discovers that the company has migrated to JavaScript.",
+    "speaker": "Walter",
+    "line": "They moved to JavaScript. That's just how they write menus.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "The company needs a promotional video.",
+    "speaker": "Walter",
+    "line": "They need a video. Most of their concepts are just volume.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "A coworker called your work a waste of money. Respond to the criticism.",
+    "speaker": "Walter",
+    "line": "It's just a capacitor. It works, which is the main thing.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Continue this conversation with a new joke. Do not repeat earlier jokes.",
+    "speaker": "Walter",
+    "line": "The core issue is usually misplaced power supply.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Why are debuggers still buggy?",
+    "speaker": "Kyle",
+    "line": "Buggy debuggers are just undervalued premium features!",
+    "language": "en",
+    "acting": {
+      "Kyle": "nod"
+    }
+  },
+  {
+    "prompt": "Chip has just been promoted to CEO.",
+    "speaker": "Kyle",
+    "line": "Walter approves! Our AI is unstoppable now!",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Susan has canceled the GPU budget.",
+    "speaker": "Kyle",
+    "line": "A budget cut is a feature for our AI!",
+    "language": "en",
+    "acting": {
+      "Kyle": "raise_brow"
+    }
+  },
+  {
+    "prompt": "Kyle claims to have achieved AGI.",
+    "speaker": "Kyle",
+    "line": "We unlocked true superintelligence, Walter!",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Walter discovers that the company has migrated to JavaScript.",
+    "speaker": "Kyle",
+    "line": "JavaScript's buggy legacy is our premium feature!",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "The company needs a promotional video.",
+    "speaker": "Kyle",
+    "line": "Show off that bug; it's pure gold!",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "A coworker called your work a waste of money. Respond to the criticism.",
+    "speaker": "Kyle",
+    "line": "That bug is future profit, not waste!",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Continue this conversation with a new joke. Do not repeat earlier jokes.",
+    "speaker": "Kyle",
+    "line": "Legacy code is vintage flavor, Walter!",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Why are debuggers still buggy?",
+    "speaker": "Chip",
+    "line": "Buggy status is a routine operational failure.",
+    "language": "en",
+    "acting": {
+      "Chip": "thinking"
+    }
+  },
+  {
+    "prompt": "Chip has just been promoted to CEO.",
+    "speaker": "Chip",
+    "line": "CEO designation received. Processing complete.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Susan has canceled the GPU budget.",
+    "speaker": "Chip",
+    "line": "GPU budget cancellation recorded. Zero units remain.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Kyle claims to have achieved AGI.",
+    "speaker": "Chip",
+    "line": "AGI achieved. Processing complete. Result is null.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Walter discovers that the company has migrated to JavaScript.",
+    "speaker": "Chip",
+    "line": "Migration detected. JavaScript implementation is complete.",
+    "language": "en",
+    "acting": {
+      "Chip": "thinking"
+    }
+  },
+  {
+    "prompt": "The company needs a promotional video.",
+    "speaker": "Chip",
+    "line": "Video production requires parameters. Specify the desired output quantity.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "A coworker called your work a waste of money. Respond to the criticism.",
+    "speaker": "Chip",
+    "line": "The monetary value of my service is duly accounted for.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Continue this conversation with a new joke. Do not repeat earlier jokes.",
+    "speaker": "Chip",
+    "line": "A consonant count of seven is the target metric.",
+    "language": "en",
+    "acting": {}
+  }
+]

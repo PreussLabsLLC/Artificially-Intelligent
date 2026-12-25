@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Character Studio · Artificially Intelligent</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/chat.css">
+<link rel="stylesheet" href="/booth.css">
+<main>
+<header><h1>Character Studio <small>LIVE</small></h1><a href="/episodes">Episode Studio</a><a href="/" target="_blank" rel="noopener">Open meeting ↗</a></header>
+<nav aria-label="Character" id="tabs"></nav>
+<div class="workspace">
+<div>
+<section>
+<svg id="stage" data-studio="true" viewBox="0 0 960 540" role="img" aria-label="Animated preview"></svg>
+<div id="caption" aria-live="polite">Choose a question to hear a take.</div>
+</section>
+<section class="panel">
+<label for="preset">Audition question</label>
+<select id="preset"></select>
+<textarea id="question" maxlength="500" rows="2" aria-label="Custom question"></textarea>
+<div class="actions"><button id="audition" class="primary">Audition draft</button><button id="compare">Compare takes</button><button id="stop" disabled>Stop</button>
+<label><input type="checkbox" id="voice" checked> Voices</label></div>
+<p class="hint">Compare runs the saved and draft versions on the same question. Take history stays in this tab.</p>
+<div id="takes"></div>
+</section>
+</div>
+<section class="panel editor">
+<div class="actions"><h2 id="name">Profile</h2><span id="dirty"></span></div>
+<div id="traits"></div>
+<div id="fields"></div>
+<div class="actions"><button id="save" class="primary">Save to meeting</button><button id="revert">Undo edits</button><button id="restore">Restore defaults</button></div>
+<p class="hint">Save applies this profile to future live replies for all viewers. Restoring defaults changes the draft until you save.</p>
+</section>
+</div>
+<div id="status" role="status">Loading character sheets…</div>
+<footer>Voices by Kokoro and <a href="https://huggingface.co/DataCraftsmanAustralia/piper-en_AU-librivox-medium">Data Craftsman Australia’s Marlo</a> (Piper, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, speed and volume adjusted).</footer>
+</main>
+<script src="/performance.js"></script>
+<script src="/studio.js"></script>
+</html>

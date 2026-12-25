@@ -1,0 +1,298 @@
+{
+  "episode": "S01E00",
+  "title": "Meet the Team",
+  "minimum_seconds": 90,
+  "maximum_seconds": 120,
+  "cards": {
+    "0": [
+      "Meet the Team",
+      "Take 1",
+      "Recording"
+    ],
+    "1": [
+      "Meet the Team",
+      "Take 1",
+      "Recording"
+    ],
+    "2": [
+      "Meet the Team",
+      "Take 1",
+      "Recording"
+    ],
+    "3": [
+      "Meet the Team",
+      "Take 1",
+      "Recording"
+    ],
+    "4": [
+      "Meet the Team",
+      "Take 1",
+      "Recording"
+    ],
+    "5": [
+      "Meet the Team",
+      "Take 1",
+      "Recording"
+    ]
+  },
+  "scenes": [
+    {
+      "set": "office",
+      "cast": {
+        "Susan": 135,
+        "Walter": 355,
+        "Kyle": 565,
+        "Chip": 800
+      },
+      "card": "0",
+      "lead_seconds": 0.5,
+      "tail_seconds": 0.6,
+      "dialogue": [
+        {
+          "speaker": "Susan",
+          "line": "Welcome. I am Susan, and we deliver precise automation solutions.",
+          "language": "en",
+          "acting": {
+            "Susan": "present"
+          },
+          "de": "Willkommen. Ich bin Susan und wir liefern präzise Automatisierungslösungen.",
+          "es": "Bienvenidos. Soy Susan y ofrecemos soluciones de automatización precisas."
+        },
+        {
+          "speaker": "Walter",
+          "line": "I am Walter, and the old ordering system failed spectacularly.",
+          "language": "en",
+          "acting": {
+            "Walter": "raise_brow"
+          },
+          "de": "Ich bin Walter, und das alte Ordnungssystem ist spektakulär gescheitert.",
+          "es": "Soy Walter, y el viejo sistema de ordenación falló espectacularmente."
+        },
+        {
+          "speaker": "Kyle",
+          "line": "I am Kyle, and my AI will revolutionize their entire baking operation.",
+          "language": "en",
+          "acting": {
+            "Kyle": "present"
+          },
+          "de": "Ich bin Kyle, und meine KI wird ihren gesamten Backbetrieb revolutionieren.",
+          "es": "Soy Kyle, y mi IA revolucionará toda su operación de panadería."
+        },
+        {
+          "speaker": "Chip",
+          "line": "I am Chip, and I will manage Kyle's baking revolution now.",
+          "language": "en",
+          "acting": {},
+          "de": "Ich bin Chip und werde jetzt Kyle's Backrevolution leiten.",
+          "es": "Soy Chip y voy a dirigir ahora la revolución de repostería de Kyle."
+        }
+      ]
+    },
+    {
+      "set": "office",
+      "cast": {
+        "Susan": 135,
+        "Walter": 355,
+        "Kyle": 565,
+        "Chip": 800
+      },
+      "card": "1",
+      "lead_seconds": 0.5,
+      "tail_seconds": 0.6,
+      "dialogue": [
+        {
+          "speaker": "Walter",
+          "line": "It ordered twelve pounds of artisanal sourdough starters.",
+          "language": "en",
+          "acting": {},
+          "de": "Es wurden zwölf Pfund handgemachter Sauerteigstarter bestellt.",
+          "es": "Se ordenaron doce libras de iniciadores de masa madre artesanales."
+        },
+        {
+          "speaker": "Susan",
+          "line": "That cost more than your entire weekly profit margin, frankly.",
+          "language": "en",
+          "acting": {},
+          "de": "Das hat mehr gekostet als deine gesamte wöchentliche Gewinnspanne, ehrlich gesagt.",
+          "es": "Eso costó más que tu margen de beneficio semanal completo, francamente."
+        },
+        {
+          "speaker": "Kyle",
+          "line": "That failure proves our new system is the ultimate breakthrough!",
+          "language": "en",
+          "acting": {},
+          "de": "Dieses Versagen beweist, dass unser neues System der ultimative Durchbruch ist!",
+          "es": "¡Ese fallo demuestra que nuestro nuevo sistema es el gran avance!"
+        },
+        {
+          "speaker": "Walter",
+          "line": "They just needed more flour for the daily brioche batch.",
+          "language": "en",
+          "acting": {},
+          "de": "Sie brauchten nur mehr Mehl für die tägliche Brioche-Charge.",
+          "es": "Solo necesitaban más harina para el lote diario de brioche."
+        }
+      ]
+    },
+    {
+      "set": "office",
+      "cast": {
+        "Susan": 135,
+        "Walter": 355,
+        "Kyle": 565,
+        "Chip": 800
+      },
+      "card": "2",
+      "lead_seconds": 0.5,
+      "tail_seconds": 0.6,
+      "dialogue": [
+        {
+          "speaker": "Susan",
+          "line": "The baker complained about incorrect icing consistency again.",
+          "language": "en",
+          "acting": {},
+          "de": "Der Bäcker beschwerte sich wiederholt über die falsche Zuckergusskonsistenz.",
+          "es": "El panadero se quejó de nuevo por la consistencia incorrecta del glaseado."
+        },
+        {
+          "speaker": "Kyle",
+          "line": "Chip messed up the calibration; our AI fixes everything!",
+          "language": "en",
+          "acting": {},
+          "de": "Chip hat die Kalibrierung vermasselt; unsere KI behebt alles!",
+          "es": "Chip estropeó la calibración; ¡nuestra IA lo arregla todo!"
+        },
+        {
+          "speaker": "Chip",
+          "line": "I will adjust the mixer speed to maximum breakage for better results.",
+          "language": "en",
+          "acting": {},
+          "de": "Ich werde die Mischgeschwindigkeit auf Maximum-Zerkleidung für bessere Ergebnisse einstellen.",
+          "es": "Ajustaré la velocidad de la batidora a la máxima rotura para obtener mejores resultados."
+        },
+        {
+          "speaker": "Susan",
+          "line": "This charge shows an exorbitant charge for salted butter alone.",
+          "language": "en",
+          "acting": {},
+          "de": "Diese Gebühr zeigt eine exorbitante Gebühr für nur gesalzenes Butter auf.",
+          "es": "Este cargo muestra un cargo exorbitante solo por mantequilla salada."
+        }
+      ]
+    },
+    {
+      "set": "office",
+      "cast": {
+        "Susan": 135,
+        "Walter": 355,
+        "Kyle": 565,
+        "Chip": 800
+      },
+      "card": "3",
+      "lead_seconds": 0.5,
+      "tail_seconds": 0.6,
+      "dialogue": [
+        {
+          "speaker": "Kyle",
+          "line": "We give you a full day's worth of pastries back for that mistake!",
+          "language": "en",
+          "acting": {},
+          "de": "Wir geben Ihnen für diesen Fehler einen ganzen Tag an Gebäck zurück!",
+          "es": "¡Les devolvemos un día completo de pasteles por ese error!"
+        },
+        {
+          "speaker": "Walter",
+          "line": "The delivery contained spoiled yeast, not revolutionary algorithms.",
+          "language": "en",
+          "acting": {},
+          "de": "Die Lieferung enthielt verdorbene Hefe, keine revolutionären Algorithmen.",
+          "es": "La entrega contenía levadura estropeada, no algoritmos revolucionarios."
+        },
+        {
+          "speaker": "Chip",
+          "line": "The AI ordered five metric tons of pure gold dust instead.",
+          "language": "en",
+          "acting": {},
+          "de": "Die KI hat stattdessen fünf Tonnen reinen Goldstaubs bestellt.",
+          "es": "La IA ordenó cinco toneladas de polvo de oro puro en su lugar."
+        },
+        {
+          "speaker": "Susan",
+          "line": "The client is absorbing the entire cost of this ridiculous error.",
+          "language": "en",
+          "acting": {},
+          "de": "Der Kunde trägt die gesamte Kosten dieser lächerlichen Fehlfunktion.",
+          "es": "El cliente asume todo el costo de este ridículo error."
+        }
+      ]
+    },
+    {
+      "set": "office",
+      "cast": {
+        "Susan": 135,
+        "Walter": 355,
+        "Kyle": 565,
+        "Chip": 800
+      },
+      "card": "4",
+      "lead_seconds": 0.5,
+      "tail_seconds": 0.6,
+      "dialogue": [
+        {
+          "speaker": "Walter",
+          "line": "That error resulted in a very expensive, ruined day for the baker.",
+          "language": "en",
+          "acting": {},
+          "de": "Dieser Fehler führte zu einem sehr teuren, ruinierten Tag für den Bäcker.",
+          "es": "Ese error resultó en un día muy caro y arruinado para el panadero."
+        },
+        {
+          "speaker": "Kyle",
+          "line": "We refund the entire day's profit plus a free dozen cookies!",
+          "language": "en",
+          "acting": {},
+          "de": "Wir erstatten den gesamten Tagesgewinn plus eine kostenlose Dutzend Kekse!",
+          "es": "¡Reembolsamos la ganancia de todo el día más una docena de galletas gratis!"
+        },
+        {
+          "speaker": "Susan",
+          "line": "This level of incompetence guarantees zero future business with them.",
+          "language": "en",
+          "acting": {},
+          "de": "Dieses Maß an Inkompetenz garantiert keinen zukünftigen Geschäftsverkehr mit ihnen.",
+          "es": "Este nivel de incompetencia garantiza cero negocios futuros con ellos."
+        },
+        {
+          "speaker": "Susan",
+          "line": "We are truly sorry; we need a serious restructuring immediately.",
+          "language": "en",
+          "acting": {},
+          "de": "Wir entschuldigen uns zutiefst; wir brauchen sofort eine ernsthafte Umstrukturierung.",
+          "es": "Lo sentimos de verdad; necesitamos una reestructuración seria de inmediato."
+        }
+      ]
+    },
+    {
+      "set": "office",
+      "cast": {
+        "Susan": 135,
+        "Walter": 355,
+        "Kyle": 565,
+        "Chip": 800
+      },
+      "card": "5",
+      "lead_seconds": 0.5,
+      "tail_seconds": 2,
+      "dialogue": [
+        {
+          "speaker": "Kyle",
+          "line": "Flour shortage proves our AI is smarter than your old system!",
+          "language": "en",
+          "acting": {},
+          "de": "Der Mehlmangel beweist, dass unsere KI klüger ist als Ihr altes System!",
+          "es": "La escasez de harina demuestra que nuestra IA es más inteligente que su sistema antiguo!"
+        }
+      ]
+    }
+  ]
+}

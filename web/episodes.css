@@ -1,0 +1,32 @@
+main{margin:0 auto 24px}
+a{color:#9ae2c8}
+nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.desk{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.desk>div,.script,fieldset,.row>label{min-width:0}
+fieldset{margin:0;padding:0;border:0}
+.settings,.script{padding:16px}
+.settings{margin-top:12px}
+#stage{max-height:32vh}
+#caption{font-size:16px;height:5em}
+label{color:#c4dcd0;font-size:14px;font-weight:600}
+.row>label{flex:1}
+.row>label:has(#id),.row>label:has(#seconds){flex:0 0 134px}
+textarea,select,input:not([type=checkbox]){display:block;width:100%;border:1px solid #52766d;background:#122a26;color:#fcf6df;resize:vertical;border-radius:8px;padding:8px;margin:3px 0 10px;font:15px/1.35 system-ui}
+input[hidden]{display:none!important}
+input{accent-color:#9ae2c8}
+#cast{margin:4px 0 12px}
+#cast label{flex:none}
+.primary{background:#9ae2c8;color:#112523;font-weight:bold;width:100%}
+h2{padding:0 0 10px}
+#count{float:right;color:#ffad86;font-size:14px}
+#status{padding:10px 0;min-height:42px}
+#lines{height:clamp(260px,49vh,580px);overflow:auto;overscroll-behavior:contain;margin:12px 0;background:#152e2a;border-radius:10px;padding:10px}
+article{display:grid;grid-template-columns:100px 1fr 34px;gap:8px;padding:7px;border-radius:10px}
+article.playing{background:#52766d}
+article button{padding:0;height:36px}
+article select,article textarea{margin:0;font-size:14px}
+button{font-size:14px}
+p,#jobs{font-size:14px;color:#b4d4cc}
+#jobs div{padding:8px 0;border-top:1px solid #52766d;overflow-wrap:anywhere}
+#jobs a{margin-right:10px}
+@media(max-width:850px){.desk{grid-template-columns:1fr}article{grid-template-columns:82px 1fr 24px;gap:4px;padding:4px}.script,.settings{padding:10px}nav{font-size:13px}#cast{gap:5px}}

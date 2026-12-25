@@ -250,3 +250,71 @@ Converted the sole PowerShell launcher go.ps1 to executable go.sh and updated RE
 ### Native macOS episode render — 2026-12-20
 
 No WSL-specific production step remains. Updated README and go.sh to support separate output paths and default UV_PYTHON to the active Python. Checked Bash syntax and six argument cases. Ran ./go.sh s01e05 --output /tmp/mac-episode.TS4bWS/test.mp4 on macOS using ai-studio, cached models and offline uv/Hugging Face settings. The existing plan rendered all four scenes with 0 of 12 lines flagged, 111 unique frames and 1,440 total frames over 60 seconds. ffprobe confirmed 1920×1080 H.264, AAC and English, German and Spanish subtitle streams. Full audio/video decode passed. Standard exports untouched. No new plan or music generated.
+
+### S01E00 autonomous pilot V1 — 2026-12-21
+
+Tested Walter and a Kyle reply offline, then ran four independent character histories and a hybrid director sharing cached mlx-community/gemma-4-E2B-it-4bit. Replaced the repetitive spreadsheet scenario with a bakery client. Preserved the 21-turn transcript, translations, validated plan, raw generations and 32 casting takes under pilots/S01E00/mlx. See [run instructions](docs/agent-architecture.md) and [benchmark and review](docs/casting-report.md). Added an optional actual-duration cap to the renderer.
+
+Four unittest cases passed including S01E03–05 plan validation. Rendered output/S01E00-Meet-the-Team.mp4 offline with 187 unique frames, 2,403 total and 100.125 seconds. Checked opening frame, full FFmpeg audio/video decode and FFprobe H.264 1080p, AAC and English, German and Spanish subtitle tracks. Five Whisper flags need listening review. Closing joke and character consistency need refinement. No Apple provider work. Video ignored by Git.
+
+### S01E00 second cut — 2026-12-21
+
+Refined character prompts, limited stale private directions and focused the director on one missing Cancel button. Added speaker balancing, a two-turn closing exchange and a reaction beat. Selected seed 35 and regenerated the ending, choosing Walter's stare from local alternatives. Saved the new plan, logs and benchmark under pilots/S01E00/refined. Original cut and standard subtitles preserved.
+
+Six tests passed including both plan round trips. All 32 casting takes validated on first call. Rendered output/S01E00-Meet-the-Team-Take2.mp4 at 90 seconds, 2,160 frames and 162 unique frames. Confirmed 1080p H.264, AAC and three subtitle streams, full audio/video decode and all 20 English lines including the selected ending. Eight Whisper flags remain for listening. See docs/casting-report.md for timings and editorial choices.
+
+### S01E00 listening animation — 2026-12-21
+
+Replaced the shared blink flag with staggered three-frame blinks and deterministic eased listening gestures in the MP4 and browser scene-plan paths. Susan shifts her paper, Walter tilts his head and adjusts his arms, Kyle nods and Chip tips his display. Speech and authored gestures reserve time on each rig.
+
+Rendered output/S01E00-Meet-the-Team-Idle.mp4 from the refined plan, preserving Take 2. Full decode passed, 1080p, 90 seconds, 594 unique frames versus 162 before. Measured eye whites across 2,160 decoded frames in each cut. Overlapping closed eyes dropped from 60 frames to zero. Susan and Walter blinked 15 times each and Kyle 17. Ten tests passed. All three subtitle texts matched Take 2. Audio was resynthesized and timings differ. Skipped repeat Whisper review. Browser layer parity tested, no browser deployment.
+
+### S01E00 web build — 2026-12-21
+
+Ran python engine/export_web_episode.py pilots/S01E00/refined/S01E00-scenes.json --no-check-dialogue offline. Added the pilot to the local and HTTP season listings without changing the bible or rebuilding S01E01–05. The web-build/S01E00 package has a fresh 90-second AAC performance, 87 SVG fragments and 910 layer changes. Full audio decode passed. Verified all subtitle text against the plan, no simultaneous blinks, and all six rendered IDs. Simulated seeking through 2,160 frames, 60 subtitle cues and restart in Node. Safari control timed out twice, so native playback remains unconfirmed. No deployment.
+
+### Additional Ollama smoke test results — recorded 2026-12-22
+
+On December 20, a native gpt-oss:20b request reported 118.5 seconds loading. Ollama showed 100% GPU and 32,768 context during the subsequent scene test. Walter passed cue validation. An alternate S01E05 plan in a temporary directory passed structural checks on the first attempt with four scenes and 12 turns. Its 69 spoken words fell short of the prompt’s 110–145 target. The existing episode was preserved.
+
+### Live office Phase 1 — 2026-12-25
+
+Added python -m agents.chat and web/chat.* with local MLX, pilot SVG idle rigs, captions, individual targeting and director-ordered rounds. Each browser tab supplies its own last 20 messages over loopback HTTP. Interrupt drops outstanding replies but does not stop active Metal computation. Chat disables raw inference logs. See docs/agent-architecture.md.
+
+13 Python tests and Node simulated interrupt/reset/caption checks passed. Fetched HTML, CSS, JS and stage via HTTP. Live offline GPU test returned Walter, Kyle, Susan and Chip in order on a GPU question and a separate directed Chip response on promotion. Browser access host unavailable, so visual playback remains unverified. No speech or microphone in this phase.
+
+### Chat LAN binding — 2026-12-25
+
+Added optional --host 0.0.0.0 to agents.chat and matched browser origins to the accepted socket's numeric IPv4 address and port. Default remains loopback. Use only on trusted networks (no authentication). CLI help and 13 tests passed. LAN playback untested.
+
+### Live office Phase 2 — 2026-12-25
+
+Reused production Kokoro and Piper voices, FFmpeg processing and Rhubarb 1.14.0. Checked Kokoro Apache 2.0 and Marlo CC BY 4.0 model cards. Added temporary WAV and cue generation, SVG mouth poses, Web Audio timing, one-reply lookahead, interruption and captions fallback. No media stored in Git. Restart the chat server and reload the page. See docs/agent-architecture.md.
+
+All four fixed-line recordings were non-silent with cues inside audio bounds. Fixed an HTTP request variable error found during integration. 14 Python tests and both Node control and speech simulations passed. Temporary offline MLX HTTP run returned Walter, Kyle, Susan and Chip with 16/36/26/24 mouth cues. Generation seconds versus audio seconds were 2.59/2.34, 1.85/4.09, 3.05/3.61 and 2.04/3.56 after speech warmup. First response exceeded the two-second target. Native browser access unavailable, so audible quality, visual sync and LAN playback still need human review.
+
+### Meeting chat scrollback — 2026-12-25
+
+Isolated the chat panel from stage sizing, contained scrolling, bounded caption height and preserved the reader’s position during replies. Jump to latest restores automatic following. History stays in tab memory until reset or reload. Both Node suites passed, including simulated scrollback and return to live. Browser layout not visually verified. Restart agents.chat to reload cached web assets.
+
+### Chat favicon — 2026-12-25
+
+Added a pixel-art Chip favicon to the live office and its server routes. Verified six ICO sizes from 16 to 256 pixels by decoding and comparing pixels. All 14 Python tests passed.
+
+### Character Studio — 2026-12-25
+
+Added /studio on numeric loopback for four actor profiles and Director cues, draft auditions, saved-versus-draft comparison, replay, undo and default restoration. Live meetings read the saved profiles per request. Overrides are ignored by Git. Shared the stage and audio clock with the meeting. Added cross-character repetition checks after Chip echoed Walter in the first audition. Preserved the original bible, pilot generation defaults and approved voices. See docs/agent-architecture.md.
+
+18 Python tests and three Node simulations passed. Two temporary offline Metal HTTP runs each returned four solo auditions and a directed four-person exchange with WAV and Rhubarb cues. Verified the unsaved Walter change stayed isolated. Saved profile tests used temporary storage. Native browser access unavailable, so visual layout and audible playback remain unverified. No persistent viewer memory or changing emotional state added.
+
+### Character Studio LAN access — 2026-12-25
+
+Enabled Studio links, profiles, saves and auditions on numeric private IPv4 addresses. Retained loopback, Host and POST origin checks. All reachable private LAN users can edit. 18 Python tests and three Node suites passed. Temporary HTTP test on the Mac's own LAN IP with isolated profiles and mock actor verified page load, save, readback, audition and rejection of a foreign origin. No second device tested.
+
+### Episode Studio — 2026-12-25
+
+Added /episodes to the existing chat server on loopback and private LAN. The browser edits original drafts and meeting adaptations, auditions a table read, previews SVG lip sync and starts isolated background renders. Agent and viewer-directed writing use the saved character and Director profiles. Single-writer mode uses the same MLX backend. See README.md. The original CLI, artwork, season guide and existing exports remain in place.
+
+24 Python tests and four Node suites passed, including simulated meeting transfer, table read, animation preview and cast selection. Temporary real HTTP server tested writing, audio, cuts, download and a 12-line S01E06 render in 60 seconds of screen time. Four Whisper flags. A shorter test produced 33.875 seconds for a 30-second minimum. An initial temporary launcher's interrupted run left only an ignored partial job. Native browser automation was unavailable.
+
+The first full script continued talking through the silent ending. Updated guided pacing to use beat times and reserve the silent outro. Edited a 14-line sample under output/studio/S01E06-8aa21240d90749629d00436d59786db4/. Preserved the raw render and remuxed revised German and Spanish subtitles as Terms-and-Conditions.mp4 with reviewed-plan.json. Confirmed 60 seconds, 1,440 frames, full FFmpeg audio/video decode, H.264 1080p, AAC, and 14 cues each in English, German and Spanish ending at 54.072. Whisper flags at 20.46, 25.83, 46.78 and 50.65 seconds still need listening. A trial translation prompt using the previous line duplicated dialogue, so kept isolated translation. Review machine translations before publication.

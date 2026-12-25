@@ -1,0 +1,234 @@
+[
+  {
+    "prompt": "Why are debuggers still buggy?",
+    "speaker": "Susan",
+    "line": "Buggy debuggers indicate poor quality control on your part.",
+    "language": "en",
+    "acting": {
+      "Susan": "present"
+    }
+  },
+  {
+    "prompt": "Chip has just been promoted to CEO.",
+    "speaker": "Susan",
+    "line": "Chip's promotion is financially unsound, frankly.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Susan has canceled the GPU budget.",
+    "speaker": "Susan",
+    "line": "The GPU budget cancellation is a fiscal disaster.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Kyle claims to have achieved AGI.",
+    "speaker": "Susan",
+    "line": "AGI is merely hype; show me the verifiable metrics.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Walter discovers that the company has migrated to JavaScript.",
+    "speaker": "Susan",
+    "line": "JavaScript migration means we need more budget.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "The company needs a promotional video.",
+    "speaker": "Susan",
+    "line": "Promotional videos drain funds; stick to the numbers.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "A coworker called your work a waste of money. Respond to the criticism.",
+    "speaker": "Susan",
+    "line": "Your opinion is irrelevant to my financial projections.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Continue this conversation with a new joke. Do not repeat earlier jokes.",
+    "speaker": "Susan",
+    "line": "My calculations reflect sound fiscal responsibility, not whims.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Why are debuggers still buggy?",
+    "speaker": "Walter",
+    "line": "Software bugs are inherent; expect imperfection, not flawless execution.",
+    "language": "en",
+    "acting": {
+      "Walter": "raise_brow"
+    }
+  },
+  {
+    "prompt": "Chip has just been promoted to CEO.",
+    "speaker": "Walter",
+    "line": "Promotion is a marketing ploy; results prove the actual competence.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Susan has canceled the GPU budget.",
+    "speaker": "Walter",
+    "line": "Budget cuts are inevitable; hardware doesn't solve flawed design.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Kyle claims to have achieved AGI.",
+    "speaker": "Walter",
+    "line": "Simulated intelligence is not true artificial general intelligence, Kyle.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Walter discovers that the company has migrated to JavaScript.",
+    "speaker": "Walter",
+    "line": "JavaScript is merely a syntactic sugar, nothing more.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "The company needs a promotional video.",
+    "speaker": "Walter",
+    "line": "We need visuals, not breathless marketing fluff, Kyle.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "A coworker called your work a waste of money. Respond to the criticism.",
+    "speaker": "Walter",
+    "line": "It works. It is functional, not necessarily flashy.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Continue this conversation with a new joke. Do not repeat earlier jokes.",
+    "speaker": "Walter",
+    "line": "Performance metrics are what truly matter in engineering.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Why are debuggers still buggy?",
+    "speaker": "Kyle",
+    "line": "Buggy debuggers mean we need a smarter AI now.",
+    "language": "en",
+    "acting": {
+      "Kyle": "present"
+    }
+  },
+  {
+    "prompt": "Chip has just been promoted to CEO.",
+    "speaker": "Kyle",
+    "line": "Chip’s new AI is the future; see the breakthrough!",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Susan has canceled the GPU budget.",
+    "speaker": "Kyle",
+    "line": "This simple fix solves everything; it's revolutionary!",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Kyle claims to have achieved AGI.",
+    "speaker": "Kyle",
+    "line": "We have cracked true artificial general intelligence now!",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Walter discovers that the company has migrated to JavaScript.",
+    "speaker": "Kyle",
+    "line": "It worked yesterday; now we use JavaScript.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "The company needs a promotional video.",
+    "speaker": "Kyle",
+    "line": "Our breakthrough simplifies complex coding into pure innovation now.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "A coworker called your work a waste of money. Respond to the criticism.",
+    "speaker": "Kyle",
+    "line": "It's not a waste; it's the future everyone is missing.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Continue this conversation with a new joke. Do not repeat earlier jokes.",
+    "speaker": "Kyle",
+    "line": "My AI is so good, it writes its own sequel now.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Why are debuggers still buggy?",
+    "speaker": "Chip",
+    "line": "Buggy debuggers prove substandard engineering practice today.",
+    "language": "en",
+    "acting": {
+      "Chip": "thinking"
+    }
+  },
+  {
+    "prompt": "Chip has just been promoted to CEO.",
+    "speaker": "Chip",
+    "line": "My metrics prove I deserve this senior management position.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Susan has canceled the GPU budget.",
+    "speaker": "Chip",
+    "line": "The canceled budget proves my management skills are supreme.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Kyle claims to have achieved AGI.",
+    "speaker": "Chip",
+    "line": "AGI achieved; my metrics prove superior understanding now.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Walter discovers that the company has migrated to JavaScript.",
+    "speaker": "Chip",
+    "line": "The entire platform migrated to JavaScript, which is inefficient.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "The company needs a promotional video.",
+    "speaker": "Chip",
+    "line": "Generate a promotional video using an absurdly precise metric.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "A coworker called your work a waste of money. Respond to the criticism.",
+    "speaker": "Chip",
+    "line": "Your critique lacks sufficient quantifiable performance data for evaluation.",
+    "language": "en",
+    "acting": {}
+  },
+  {
+    "prompt": "Continue this conversation with a new joke. Do not repeat earlier jokes.",
+    "speaker": "Chip",
+    "line": "My efficiency surpasses your subjective opinion; check the baseline.",
+    "language": "en",
+    "acting": {}
+  }
+]

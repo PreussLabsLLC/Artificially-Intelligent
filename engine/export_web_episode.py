@@ -58,6 +58,8 @@ def copy_season_index(folder):
     season = json.loads((folder / "bible" / season_file).read_bytes())
     season["rendered"] = [episode["id"] for episode in season["episodes"]
                           if (folder / episode["id"] / "episode-data.js").is_file()]
+    if (folder / "S01E00/episode-data.js").is_file():
+        season["rendered"].insert(0, "S01E00")
     write_browser_data(season, folder / "season-data.js", "seasonData")
     copyfile(ROOT / "web" / "studio.css", folder / "studio.css")
     copyfile(ROOT / "web" / "season.html", folder / "index.html")
@@ -67,13 +69,13 @@ def copy_season_index(folder):
 def scene_layers(plan, timing, frame_count):
     fragments = {}
     for state in frame_states(timing["timeline"], frame_count):
-        scene_index, speaker, mouth, card, acting, blink, title = state
+        scene_index, speaker, mouth, card, acting, idle, title = state
         if state not in fragments:
             scene = plan["scenes"][scene_index]
             acting = dict(acting)
             layers = [SETS[scene["set"]], monitor(plan["cards"][card])]
             for name, x in scene["cast"].items():
-                layers.append(actors({name: x}, speaker, mouth, acting, blink))
+                layers.append(actors({name: x}, speaker, mouth, acting, idle))
             if title:
                 layers.append(title_layer(plan["title"]))
             fragments[state] = layers

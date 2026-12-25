@@ -40,7 +40,16 @@
         }
         document.querySelector("#series").textContent = season.series_title;
         document.querySelector("#season").textContent = `Season ${season.season}`;
-        const entries = await Promise.all(season.episodes.map(async episode => {
+        const episodes = [...season.episodes];
+        const pilot = fromDisk ? season.rendered.includes("S01E00") : await isRendered("./S01E00/");
+        if (pilot && !episodes.some(episode => episode.id === "S01E00")) {
+          document.querySelector("#episodes").start = 0;
+          episodes.unshift({
+            id: "S01E00", title: "Meet the Team",
+            premise: "Susan films a sales pitch for the startup. Kyle’s AI has just removed the Cancel button."
+          });
+        }
+        const entries = await Promise.all(episodes.map(async episode => {
           const folder = `./${encodeURIComponent(episode.id)}/`;
           const rendered = fromDisk ? season.rendered.includes(episode.id) : await isRendered(folder);
           const item = document.createElement("li");
