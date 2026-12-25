@@ -12,7 +12,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from types import SimpleNamespace
 
 from agents.live import Actor, CAST, GOALS, ROOT, ask
-from agents import episodes, personality as sheets
+from agents import episodes, german, qwen_live, personality as sheets
 from agents.mlx_provider import DEFAULT, MLX
 
 LAN = tuple(map(IPv4Network, ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")))
@@ -48,19 +48,23 @@ class Studio:
     """Reuse the production voices and align each line to the actual PCM audio."""
     pipeline = None
 
-    def record(self, speaker, line):
+    def record(self, speaker, line, language="en", take=0, engine="classic"):
         from render_scene_plan import PIPER_MODEL, RATE, lip_sync, voice
 
-        if speaker != "Susan" and self.pipeline is None:
+        if language == "en" and speaker != "Susan" and self.pipeline is None:
             from kokoro import KPipeline
             self.pipeline = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M", device="cpu")
         with TemporaryDirectory() as folder:
             temp = Path(folder)
-            samples = voice(line, speaker, self.pipeline, PIPER_MODEL, temp)
-            cue = dict(speaker=speaker, line=line, start_sample=0, end_sample=len(samples))
+            if language == "de":
+                backend = qwen_live if engine == "qwen" else german
+                samples, label = backend.record(line, speaker, take, temp)
+            else:
+                samples = voice(line, speaker, self.pipeline, PIPER_MODEL, temp)
+            cue = dict(speaker=speaker, line=line, language=language, start_sample=0, end_sample=len(samples))
             lip_sync([cue], samples, RATE, temp)
             wav = base64.b64encode((temp / "0.wav").read_bytes()).decode("ascii")
-            return dict(wav=wav, cues=cue["mouth_cues"])
+            return dict(wav=wav, cues=cue["mouth_cues"], voice=label if language == "de" else speaker)
 
 
 def validate(data):
@@ -80,7 +84,7 @@ def validate(data):
     return data["target"], turns
 
 
-def reply(provider, target, turns, profiles=None, report=None):
+def reply(provider, target, turns, profiles=None, report=None, language="en"):
     profiles = profiles or sheets.profiles()
     transcript = json.dumps(turns, ensure_ascii=False)
     question = next(t["line"] for t in reversed(turns) if t["speaker"] == "Viewer")
@@ -99,6 +103,9 @@ def reply(provider, target, turns, profiles=None, report=None):
         phase = "Opening" if not used else "Closing" if len(choices) == 1 else "Escalation"
         director = profiles["Director"]
         brief = director[phase] + " " + director["Comedy rules"]
+
+        if language == "de":
+            brief += " Give the tactic in German. Keep character names unchanged."
 
         def parse(obj):
             if obj["speaker"] not in choices:
@@ -123,6 +130,11 @@ def reply(provider, target, turns, profiles=None, report=None):
     opts = SimpleNamespace(**vars(OPTIONS), aim=5 + round(profile["Verbosity"] * .18))
     actor = Actor(target, provider, opts, sheets.direction(profile) +
                   "\nUse a running joke only when it fits. Respond to the actual question.")
+    if language == "de":
+        cue += " Antworte ausschließlich auf Deutsch, auch bei englischen Fragen."
+        actor.system += " Write the line in idiomatic spoken German. Keep JSON keys unchanged."
+        if target == "Susan":
+            actor.system += " Use polite Austrian German with occasional natural Viennese expressions."
     previous = [t for t in turns if t["speaker"] == target]
     if previous:
         actor.history.append(dict(role="assistant", content=json.dumps({"line": previous[-1]["line"]})))
@@ -136,7 +148,7 @@ def reply(provider, target, turns, profiles=None, report=None):
 class Handler(BaseHTTPRequestHandler):
     def respond(self, body, kind="application/json", download=None):
         self.send_response(200)
-        self.send_header("Content-Type", kind if kind.startswith(("image/", "video/")) else kind + "; charset=utf-8")
+        self.send_header("Content-Type", kind if kind.startswith(("image/", "video/", "audio/", "application/zip")) else kind + "; charset=utf-8")
         if download:
             self.send_header("Content-Disposition", f'attachment; filename="{download}"')
         self.send_header("Cache-Control", "no-store")
@@ -167,8 +179,12 @@ class Handler(BaseHTTPRequestHandler):
                 if file.name == "status" and (file.parent / "draft.json").is_file():
                     state = self.server.renders.state(file)
                     review = file.parent / "review.txt"
-                    return self.respond(json.dumps({"state":state,
+                    return self.respond(json.dumps({"state":state, "output":episodes.output_format(file.parent),
                         "review":review.read_text() if review.exists() else ""}).encode())
+                if file.parent.name == "web-build":
+                    return self.respond(file.read_bytes(), episodes.WEB_FILES[file.name])
+                if file.name == "web-build.zip":
+                    return self.respond(file.read_bytes(), "application/zip", file.parent.name + "-web-build.zip")
                 if file.suffix == ".mp4":
                     return self.respond(file.read_bytes(), "video/mp4", file.parent.name + ".mp4")
                 return self.respond(file.read_bytes())
@@ -199,7 +215,7 @@ class Handler(BaseHTTPRequestHandler):
         else:
             draft = episodes.validate(data)
             if self.path == "/episode/render":
-                result = {"job":self.server.renders.start(draft)}
+                result = {"job":self.server.renders.start(draft, data.get("output", "mp4"))}
             else:
                 try:
                     result = episodes.write(self.server.provider, draft, data.get("note", ""))
@@ -237,7 +253,23 @@ class Handler(BaseHTTPRequestHandler):
                     return self.respond(b'{"saved":true}')
                 profiles[name] = profile
                 data["target"] = "Everyone" if name == "Director" else name
-            target, turns = validate(data)
+            language = data.get("language", "en")
+            engine = data.get("engine", "classic")
+            if engine not in ("qwen", "classic"):
+                raise ValueError
+            takes = data.get("takes", {})
+            if language not in ("en", "de") or not isinstance(takes, dict) or any(
+                    name not in GOALS or type(take) is not int
+                    or take not in range(4 if engine == "qwen" and name == "Kyle" else 2)
+                    for name, take in takes.items()):
+                raise ValueError
+            rehearsal = self.path == "/turn" and data.get("rehearsal") is True
+            if rehearsal:
+                target = data.get("target")
+                if language != "de" or target not in list(german.LINES):
+                    raise ValueError
+            else:
+                target, turns = validate(data)
         except episodes.RenderBusy:
             return self.send_error(409)
         except OSError:
@@ -246,12 +278,16 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(400)
         try:
             report = {}
-            answer = reply(self.server.provider, target, turns, profiles, report)
+            if rehearsal:
+                answer = dict(speaker=target, line=german.LINES[target])
+            else:
+                answer = reply(self.server.provider, target, turns, profiles, report, language)
         except (TimeoutError, ValueError):
             return self.send_error(503)
         if self.server.studio and data.get("speech") is True:
             try:
-                answer["speech"] = self.server.studio.record(**answer)
+                answer["speech"] = self.server.studio.record(**answer, language=language, engine=engine,
+                                                             take=takes.get(answer["speaker"], 0))
             except Exception as error:
                 logging.warning("Speech unavailable for %s (%s)", answer["speaker"], type(error).__name__)
         if self.path == "/audition" and report:

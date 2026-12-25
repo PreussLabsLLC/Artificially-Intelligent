@@ -68,3 +68,23 @@ class EpisodesTest(unittest.TestCase):
             ep.line({"speaker":"Kyle", "line":"Hello"}, ["Walter"])
         self.assertEqual(ep.line(dict(speaker="Chip",line="Yes.,",gesture="stare"),["Chip"]),
                          dict(speaker="Chip",line="Yes.",gesture=""))
+
+    def test_web_cut_paths_and_output(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        draft = {**self.draft, "turns": [{"speaker":"Walter", "line":"Coffee."}]}
+        with TemporaryDirectory() as temp, patch.object(ep, "OUTPUT", Path(temp)), \
+                patch.object(ep.subprocess, "Popen"):
+            with self.assertRaises(ValueError):
+                ep.Renders().start(draft, "../bad")
+            for output in ("mp4", "web-build"):
+                job = ep.Renders().start(draft, output)
+                self.assertEqual(ep.output_format(Path(temp) / job), output)
+            base = f"/cuts/{job}/"
+            for name in ep.WEB_FILES:
+                self.assertEqual(ep.job_file(base + "web-build/" + name + "?v=4"),
+                                 Path(temp) / job / "web-build" / name)
+            for name in ("web-build/../draft.json", "web-build/render.log", "episodeXmp4", "format"):
+                with self.assertRaises(ValueError):
+                    ep.job_file(base + name)

@@ -19,11 +19,18 @@
 <div class="controls"><label>Talk to <select id="target">
 <option>Everyone</option><option>Susan</option><option>Walter</option><option>Kyle</option><option>Chip</option>
 </select></label><button type="button" id="stop" disabled>Interrupt</button>
+<label>Language <select id="language"><option value="en">English</option><option value="de">Deutsch</option></select></label>
+<label id="engineLabel" hidden>German voices <select id="engine"><option value="qwen">Qwen3-TTS</option><option value="classic">Classic</option></select></label>
 <label><input type="checkbox" id="voice" checked> Voices</label>
 <span id="status" role="status">Everyone gives each character one turn.</span></div>
+<details id="casting" hidden>
+<summary>German voice rehearsal</summary>
+<p>Choose a voice for each character. Qwen A requests Austrian German for Susan and B requests Swiss German. Preview plays a sample outside the conversation.</p>
+<div class="controls" id="takes"></div>
+</details>
 <div class="compose"><input id="message" aria-label="Your message" maxlength="500" required autocomplete="off" placeholder="Why do we need four GPUs?" autofocus><button id="send">Send</button></div>
 </form>
-<footer>Voices by Kokoro and <a href="https://huggingface.co/DataCraftsmanAustralia/piper-en_AU-librivox-medium">Data Craftsman Australia’s Marlo</a> (Piper, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, speed and volume adjusted).</footer>
+<footer>German voices by Qwen3-TTS, macOS, <a href="https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten_emotional/medium">Thorsten (Piper)</a> and eSpeak NG. English voices by Kokoro and <a href="https://huggingface.co/DataCraftsmanAustralia/piper-en_AU-librivox-medium">Data Craftsman Australia’s Marlo</a> (Piper, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, speed and volume adjusted).</footer>
 </main>
 <script src="/performance.js"></script>
 <script src="/chat.js"></script>

@@ -195,22 +195,29 @@ function watch(job) {
   get("jobs").prepend(card);
   const status = document.createElement("b");
   card.append(status);
-  function link(text,file) {
+  function link(text,file,preview=false) {
     const a = document.createElement("a");
     a.href = base + file;
-    a.download = job + "-" + file;
+    if (preview) {
+      a.target = "_blank";
+      a.rel = "noopener";
+    } else a.download = job + "-" + file;
     a.textContent = text;
     card.append(a);
   }
   link("Draft","draft.json");
   async function poll() {
     try {
-      const {state, review} = await request(base+"status");
-      status.textContent = job.slice(0,13) + " · " + state;
+      const {state, review, output} = await request(base+"status");
+      const web = output === "web-build";
+      status.textContent = job.slice(0,13) + (web ? " · Web build · " : " · MP4 · ") + state;
       if (state === "Ready") {
         if (review) status.textContent += " · " + review;
         link("Scene plan","plan.json");
-        link("Download MP4","episode.mp4");
+        if (web) {
+          link("Open player","web-build/index.html",true);
+          link("Download ZIP","web-build.zip");
+        } else link("Download MP4","episode.mp4");
       } else if (state === "Failed") {
         status.textContent += " · Check output/studio/" + job + "/render.log";
       } else setTimeout(poll,3000);
@@ -219,7 +226,7 @@ function watch(job) {
   poll();
 }
 get("render").onclick = () => work(async () => {
-  const {job} = await request("/episode/render",draft());
+  const {job} = await request("/episode/render",{...draft(), output:get("output").value});
   watch(job);
   say("Rendering a snapshot. Further edits apply to the next cut.");
   try {

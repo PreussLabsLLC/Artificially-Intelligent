@@ -2,6 +2,7 @@
 import json
 import re
 import subprocess
+import shutil
 import sys
 import textwrap
 from pathlib import Path
@@ -185,7 +186,9 @@ class Renders:
             return "Failed"
         return file.read_text() if file.exists() else "Starting"
 
-    def start(self, draft):
+    def start(self, draft, output="mp4"):
+        if output not in ("mp4", "web-build"):
+            raise ValueError("Invalid output format")
         if self.process and self.process.poll() is None:
             raise RenderBusy
         if not draft["turns"]:
@@ -193,6 +196,7 @@ class Renders:
         folder = OUTPUT / (draft["id"] + "-" + uuid4().hex)
         folder.mkdir(parents=True)
         (folder / "draft.json").write_text(json.dumps(draft, indent=2))
+        (folder / "format").write_text(output)
         with (folder / "render.log").open("w") as log:
             self.process = subprocess.Popen([sys.executable, "-u", "-m", "agents.episodes", str(folder)],
                                             cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
@@ -200,11 +204,25 @@ class Renders:
         return folder.name
 
 
+WEB_FILES = {"index.html": "text/html", "studio.css": "text/css", "player.js": "text/javascript",
+             "episode-data.js": "text/javascript", "episode.json": "application/json",
+             "episode.m4a": "audio/mp4"}
+
+
+def output_format(folder):
+    marker = folder / "format"
+    return marker.read_text() if marker.exists() else "mp4"
+
+
 def job_file(path):
-    match = re.fullmatch(r"/cuts/(S[0-9]{2}E[0-9]{2}-[a-f0-9]{32})/(status|episode.mp4|plan.json|draft.json)", path)
+    match = re.fullmatch(r"/cuts/(S[0-9]{2}E[0-9]{2}-[a-f0-9]{32})/(.+)", path.partition("?")[0])
     if not match:
         raise ValueError
-    return OUTPUT / match[1] / match[2]
+    name = match[2]
+    if name not in ("status", "episode.mp4", "web-build.zip", "plan.json", "draft.json") and not (
+            name.startswith("web-build/") and name[len("web-build/"):] in WEB_FILES):
+        raise ValueError
+    return OUTPUT / match[1] / name
 
 
 def render(folder):
@@ -220,8 +238,10 @@ def render(folder):
         path = folder / "plan.json"
         path.write_text(json.dumps(script, indent=2, ensure_ascii=False))
         update("Recording voices and aligning mouths")
-        with subprocess.Popen([sys.executable, "-u", "engine/render_scene_plan.py", str(path),
-                               "--output", str(folder / "working.mp4")],
+        web = output_format(folder) == "web-build"
+        renderer = "engine/export_web_episode.py" if web else "engine/render_scene_plan.py"
+        destination = folder / ("web-build" if web else "working.mp4")
+        with subprocess.Popen([sys.executable, "-u", renderer, str(path), "--output", str(destination)],
                               stdout=subprocess.PIPE, text=True) as child:
             for message in child.stdout:
                 print(message, end="")
@@ -233,7 +253,12 @@ def render(folder):
                     update("Encoding video and mixing audio")
             if child.wait():
                 raise RuntimeError("Renderer failed")
-        (folder / "working.mp4").rename(folder / "episode.mp4")
+        if web:
+            update("Packaging web player")
+            archive = shutil.make_archive(str(folder / "working"), "zip", root_dir=destination)
+            Path(archive).rename(folder / "web-build.zip")
+        else:
+            destination.rename(folder / "episode.mp4")
         update("Ready")
     except Exception:
         update("Failed")

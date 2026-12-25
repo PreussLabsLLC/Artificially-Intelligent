@@ -34,7 +34,11 @@
 <div id="lines" tabindex="0" aria-label="Editable dialogue"></div>
 </fieldset>
 <div class="row controls"><button id="read">Table read</button><button id="preview">Preview animation</button><button id="stop" disabled>Stop</button></div>
-<button id="render" class="primary">Render episode · MP4</button>
+<label>Output format<select id="output">
+<option value="mp4">MP4 video</option>
+<option value="web-build">Web build · browser player + ZIP</option>
+</select></label>
+<button id="render" class="primary">Render episode</button>
 <p>Each render creates a separate cut with English, German and Spanish subtitles. Previews use the live office rigs. Final timing, staging and music are added during rendering.</p>
 <div id="jobs" aria-live="polite"></div>
 </section>

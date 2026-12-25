@@ -30,3 +30,8 @@ footer a{color:inherit}
 #voice{accent-color:#9ae2c8}
 header{flex-wrap:wrap}
 #adapt{font-size:13px;padding:5px 10px}
+#casting{margin-bottom:12px;color:#9ae2c8}
+#casting summary{cursor:pointer}
+#casting p{color:#b4d4cc;font-size:14px}
+#takes>div{display:flex;align-items:center;gap:6px}
+#takes button{font-size:14px}

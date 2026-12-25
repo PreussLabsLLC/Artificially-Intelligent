@@ -62,3 +62,21 @@ class ChatTest(unittest.TestCase):
         handler.server.studio.record.side_effect = RuntimeError()
         with self.assertLogs(level="WARNING"):
             self.assertNotIn("speech", request(True))
+
+    def test_german_direction_and_cast(self):
+        from agents import german
+        from unittest.mock import patch
+
+        class GermanProvider:
+            def generate(self, name, system, history, context, options):
+                self.direction = system
+                return json.dumps({"line": "Das geht sich aus."})
+
+        provider = GermanProvider()
+        result = reply(provider, "Susan", [{"speaker": "Viewer", "line": "Zeit?"}], language="de")
+        self.assertIn("Austrian German", provider.direction)
+        self.assertEqual(result["line"], "Das geht sich aus.")
+        with patch.object(german, "voices", return_value=[
+                ("Anna", "de_DE"), ("Flo (German)", "de_DE"), ("Test", "de_AT")]):
+            self.assertEqual(german.susan_voice(0)[0], "Test")
+            self.assertEqual(german.susan_voice(1)[0], "Anna")

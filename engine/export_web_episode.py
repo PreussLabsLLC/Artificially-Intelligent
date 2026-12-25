@@ -29,8 +29,8 @@ def subtitle_seconds(stamp):
     return int(hours) * 3600 + int(minutes) * 60 + float(seconds)
 
 
-def subtitle_tracks(episode_id, timing, temp):
-    if episode_id == "S01E01":
+def subtitle_tracks(episode_id, timing, temp, *, scene_plan=False):
+    if episode_id == "S01E01" and not scene_plan:
         sources = [(ROOT / "episodes/subtitles" / f"{episode_id}.{code}.srt", language, label)
                    for code, language, label in SUBTITLES]
     else:
@@ -185,7 +185,7 @@ def main():
     output = (args.output or ROOT / "web-build" / episode_id).resolve()
     if output.exists():
         parser.error(f"Output already exists: {output}")
-    needs_piper = episode_id == "S01E02" or (plan and any("Susan" in scene["cast"] for scene in plan["scenes"]))
+    needs_piper = (plan is None and episode_id == "S01E02") or (plan and any("Susan" in scene["cast"] for scene in plan["scenes"]))
     if needs_piper and not args.piper_model.is_file():
         parser.error("Susan’s Piper model must be available locally.")
 
@@ -213,7 +213,7 @@ def main():
         mix(wav, tracks, timing, [], package / "episode.m4a", temp,
             outro_rise=outro_rise, audio_only=True)
         episode = compile_layers(title, frame_count, frames)
-        episode["subtitles"] = subtitle_tracks(episode_id, timing, temp)
+        episode["subtitles"] = subtitle_tracks(episode_id, timing, temp, scene_plan=plan is not None)
         (package / "episode.json").write_text(json.dumps(episode, separators=(",", ":")), encoding="utf-8")
         write_browser_data(episode, package / "episode-data.js", "episodeData")
         (package / ".nojekyll").touch()

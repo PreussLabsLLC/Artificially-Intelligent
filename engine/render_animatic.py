@@ -25,7 +25,8 @@ def lip_sync(timeline, samples, rate, temp):
         wav, transcript, output = (temp / f"{index}.{ext}" for ext in ("wav", "txt", "json"))
         sf.write(wav, samples[cue["start_sample"]:cue["end_sample"]], rate, subtype="PCM_16")
         transcript.write_text(cue["line"], encoding="utf-8")
-        run("rhubarb", "-q", "-f", "json", "-d", str(transcript), "-o", str(output), str(wav))
+        recognition = ("-r", "phonetic") if cue.get("language") == "de" else ("-d", str(transcript))
+        run("rhubarb", "-q", "-f", "json", *recognition, "-o", str(output), str(wav))
         cue["mouth_cues"] = json.loads(output.read_text(encoding="utf-8"))["mouthCues"]
         if all(mouth["value"] == "X" for mouth in cue["mouth_cues"]):
             raise ValueError(f"Rhubarb found no speech in {cue['line']!r}")

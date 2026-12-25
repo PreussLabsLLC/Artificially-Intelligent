@@ -47,7 +47,13 @@ get("reset").onclick = () => {
   log.replaceChildren();
   followChat();
   get("caption").textContent = "What’s on the agenda?";
+  const language = get("language").value;
+  const engine = get("engine").value;
   document.querySelector("form").reset();
+  get("language").value = language;
+  get("engine").value = engine;
+  showLanguage();
+  for (const name of Object.keys(takes)) get("take"+name).value = takes[name];
   get("message").focus();
 };
 
@@ -101,11 +107,13 @@ document.querySelector("form").onsubmit = async event => {
   }
 };
 
-async function requestTurn(target, signal) {
+async function requestTurn(target, signal, rehearsal = false) {
   try {
     const response = await fetch("/turn", {
       method:"POST", signal, headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({target, turns:turns.slice(-20), speech:!!audio && get("voice").checked})
+      body:JSON.stringify({target, turns:rehearsal ? [] : turns.slice(-20),
+        ...(get("language").value === "de" ? {language:"de", engine:get("engine").value, takes, rehearsal} : {}),
+        speech:rehearsal || (!!audio && get("voice").checked)})
     });
     if (!response.ok) return null;
     const turn = await response.json();
@@ -140,3 +148,77 @@ get("adapt").onclick = () => {
   window.addEventListener("message", transfer);
   setTimeout(() => window.removeEventListener("message", transfer), 60000);
 };
+
+const takes = {};
+function showLanguage() {
+  const german = get("language").value === "de";
+  get("casting").hidden = !german;
+  get("engineLabel").hidden = !german;
+  get("message").placeholder = german ? "Warum brauchen wir vier Grafikkarten?" : "Why do we need four GPUs?";
+  get("caption").lang = german ? "de" : "en";
+  if (!turns.length) get("caption").textContent = german ? "Was steht heute an?" : "What’s on the agenda?";
+}
+const youngKyle = [];
+get("engine").onchange = () => {
+  const classic = get("engine").value === "classic";
+  for (const option of youngKyle) option.hidden = option.disabled = classic;
+  if (classic && takes.Kyle > 1) {
+    takes.Kyle = 0;
+    get("takeKyle").value = "0";
+  }
+  stop("German voice engine changed.");
+};
+get("language").onchange = () => {
+  stop("Language changed.");
+  showLanguage();
+};
+showLanguage();
+
+async function preview(name) {
+  stop("Preparing sample…");
+  const controller = active = new AbortController();
+  get("stop").disabled = false;
+  try {
+    audio ??= new AudioContext();
+    await audio.resume();
+    const turn = await requestTurn(name, controller.signal, true);
+    if (active !== controller) return;
+    if (!turn?.speech) throw Error();
+    get("caption").textContent = name + " · " + turn.line;
+    const label = name + " · " + turn.speech.voice;
+    get("status").textContent = label;
+    await play(name, turn.speech);
+    if (active === controller) stop(label);
+  } catch {
+    if (active === controller) stop("Sample unavailable. Check the selected voice engine.");
+  }
+}
+
+for (const name of ["Susan", "Walter", "Kyle", "Chip"]) {
+  const label = document.createElement("label");
+  const select = document.createElement("select");
+  select.id = "take" + name;
+  const choices = ["A", "B"];
+  if (name === "Kyle") choices.push("C · Eager student, 19", "D · Wry intern, 22");
+  for (const [index, text] of choices.entries()) {
+    const option = document.createElement("option");
+    option.value = String(index);
+    if (index > 1) youngKyle.push(option);
+    option.textContent = text;
+    select.append(option);
+  }
+  takes[name] = 0;
+  select.onchange = () => {
+    takes[name] = Number(select.value);
+    stop("Voice selected for " + name + ".");
+  };
+  label.append(name + " ", select);
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "▶ Preview";
+  button.title = "Preview " + name;
+  button.onclick = () => preview(name);
+  const group = document.createElement("div");
+  group.append(label, button);
+  get("takes").append(group);
+}

@@ -48,3 +48,24 @@ Run the same meeting server in ai-studio. Open http://127.0.0.1:8765/studio on t
 5. Save to meeting applies one sheet to subsequent requests across meetings. Already buffered speech may finish first. Undo edits returns to the last save. Restore defaults loads the original as a draft, then Save to meeting makes it live.
 
 Defaults live in characters/defaults.json. Each save atomically replaces a Git-ignored characters/NAME.local.json file. Avoid private information in profiles since generated dialogue can reflect it. The pilot CLI, original bible, episode plans and production voice settings are independent. The meeting retains its existing 20-entry context limit. Studio tests run with python -m unittest discover -s tests and node tests/studio.cjs.
+
+### German Live Office voices
+
+Select Deutsch and open German voice rehearsal. Susan uses macOS speech, with a higher second take. Chip uses eSpeak NG. Walter and Kyle use different styles of Thorsten Emotional through the Python package piper-tts. Without the model they use German eSpeak NG male variants. Install the model once from the repository root before starting the server.
+
+```sh
+mkdir -p output/studio/german
+for ext in onnx onnx.json; do
+  curl -fL "https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten_emotional/medium/de_DE-thorsten_emotional-medium.$ext" -o "output/studio/german/thorsten.$ext"
+done
+```
+
+### Qwen German speech over SSH
+
+With Live Office running on the Mac, forward the port from the listening computer with `ssh -N -L 127.0.0.1:8765:127.0.0.1:8765 peter@m6.lan`. Open http://127.0.0.1:8765/ using that exact address for the server origin check. Select Deutsch and Qwen3-TTS. German voice rehearsal lets you select A or B per character, with C and D available for a younger Kyle in Qwen. The same selections apply to live replies. Classic restores the earlier voices.
+
+The server launches a persistent offline worker from the project .venv on the first generated Qwen line. Use Python 3.12 with mlx-audio==0.6.13 in that environment. Download mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-bf16 into the same HF_HOME used to launch agents.chat. Running `.venv/bin/python -m casting.qwen` generates the ten optional preview WAVs under output/studio/qwen. Rehearsals reuse these files. Live lines reuse the corresponding direction and seed, so vocal identity may vary across sentences.
+
+### Episode Studio web builds
+
+Choose Web build under Output format before rendering. Open player serves the finished cut through the same Live Office connection. Download ZIP contains the standalone player, animated layers, subtitles and soundtrack. Extract the ZIP and open index.html locally or serve the extracted folder as a static site. Each render has its own output/studio/<job>/web-build directory and web-build.zip. The shared season index and published web-build folder remain unchanged. The default output is MP4.

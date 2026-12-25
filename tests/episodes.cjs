@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const nodes = {}, requests = [];
 function element() {
   return {children:[],dataset:{},style:{},classList:{add(){},remove(){}},
+    prepend(child){this.children.unshift(child)},
     append(...children){for(const c of children) if(c.id) nodes[c.id]=c; this.children.push(...children)},replaceChildren(){this.children=[]},
     add(option){this.value=option.value}, value:""};
 }
@@ -14,6 +15,8 @@ const fetch = async(path,opts)=>{
   const body=opts?.body && JSON.parse(opts.body);
   if(path==="/episode/read") return {ok:true,json:async()=>({wav:"AA==",cues:[]})};
   if(body) requests.push(body);
+  if(path==="/episode/render") return {ok:true,json:async()=>({job:"S01E06-"+"a".repeat(32)})};
+  if(path.endsWith("/status")) return {ok:true,json:async()=>({state:"Ready",output:requests.at(-1).output})};
   return {ok:true,json:async()=>path==="/season" ?
     [{id:"S01E06",premise:"Terms",title:"Test",duration_seconds:30}] :
     {speaker:"Chip",line:"Approved."}};
@@ -58,4 +61,13 @@ setImmediate(async()=>{
   assert.equal(get("status").textContent,"Playback complete.");
   await get("preview").onclick();
   assert.equal(get("caption").textContent,"Susan · Tax.");
+  for (const output of ["web-build","mp4"]) {
+    get("output").value=output;
+    await get("render").onclick();
+    await new Promise(setImmediate);
+    assert.equal(requests.at(-1).output,output);
+    const links=get("jobs").children[0].children;
+    assert(links.at(-1).href.endsWith(output==="mp4" ? "episode.mp4" : "web-build.zip"));
+    if(output==="web-build") assert(links.at(-2).href.endsWith("web-build/index.html"));
+  }
 });
